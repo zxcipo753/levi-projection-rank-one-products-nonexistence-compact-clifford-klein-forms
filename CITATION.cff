@@ -1,0 +1,31 @@
+cff-version: "1.2.0"
+message: "Please cite the accompanying preprint using the preferred citation below."
+type: software
+title: "Levi Projection, Rank-One Products, and Non-Existence of Compact Clifford–Klein Forms"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: CC-BY-4.0
+repository-code: "https://github.com/zxcipo753/levi-projection-rank-one-products-nonexistence-compact-clifford-klein-forms"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+preferred-citation:
+  type: article
+  title: "Levi Projection, Rank-One Products, and Non-Existence of Compact Clifford–Klein Forms"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: "qianpeng@student.unimelb.edu.au"
+  year: 2026
+  date-released: "2026-12-30"
+  version: "1.0.0"
+  url: "https://github.com/zxcipo753/levi-projection-rank-one-products-nonexistence-compact-clifford-klein-forms"

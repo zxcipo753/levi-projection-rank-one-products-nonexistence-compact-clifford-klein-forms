@@ -1,0 +1,20 @@
+{
+  "title": "Levi Projection, Rank-One Products, and Non-Existence of Compact Clifford–Klein Forms",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "We prove Kassel–Tholozan Conjecture 8.3 for real identity components of reductive linear algebraic groups and for closed connected self-adjoint matrix groups. Levi projection of a compact Clifford–Klein form is faithful and discrete and preserves proper discontinuity and cocompactness. A nonzero period identifies the central kernel of the adjoint projection with a lattice of translations after passage to finite index. For the space H^{p,r−1} of negative lines in ambient signature (p,r), two incidence estimates exclude compact forms for p = r+1 and r ≥ 3, including H^{8,6} in signature (8,7), without a Zariski-density assumption. For p > r ≥ 3 and r ≠ 4, every compact-form group is Zariski dense after restriction to the identity component. If a single discrete group gives compact forms of a finite family of reductive homogeneous spaces and every noncompact simple factor of its Levi group has real rank one, a common connected reductive group acts properly and cocompactly on the family. This applies to finite products of real-rank-one simple groups with compact factors and split center. Mehdi and Olbrich already settled Bocheński–Tralle Question 1 for standard forms in Proposition 2.4 of arXiv:2607.25528v1 (28 July 2026). We extend their symplectic argument to show that G = LCH with C compact implies G = (LJ)H without properness, allowing a reductive center and a compact kernel J.",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint"
+}

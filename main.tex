@@ -1,0 +1,2367 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.13in,top=1.04in,bottom=1.08in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkink}{rgb}{0.07,0.14,0.20}
+\usepackage[unicode,colorlinks=true,allcolors=linkink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Levi Projection, Rank-One Products, and Non-Existence of Compact Clifford-Klein Forms},
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdfsubject={Discrete and reductive actions on homogeneous spaces}}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\lemref}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{Section~\ref{sec:#1}}
+\newcommand{\thm}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\propref}[1]{Proposition~\ref{prop:#1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\cdim}{\operatorname{cd}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\title{Levi Projection, Rank-One Products, and\\
+Non-Existence of Compact Clifford--Klein Forms}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}}}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Kassel--Tholozan Conjecture~8.3 for the connected linear
+reductive groups considered here. Levi projection of a compact
+Clifford--Klein form is faithful and discrete and preserves proper
+discontinuity and cocompactness. A nonzero period detects the central
+lattice after passage to finite index. For negative lines
+\(\HH^{p,r-1}\) in ambient signature \((p,r)\), two incidence estimates exclude
+compact forms when \(p=r+1\) and \(r\ge3\), including \(\HH^{8,6}\),
+without a density hypothesis. For \(p>r\ge3\) and \(r\ne4\), every
+compact-form group is Zariski dense after restriction to the identity
+component. For finite products with noncompact simple factors of real
+rank one, a common compact-form group for finitely many reductive
+homogeneous spaces yields a common reductive group acting properly and
+cocompactly. Mehdi and Olbrich \cite[Proposition~2.4]{MO} already
+answered Boche\'nski--Tralle Question~1 for standard forms. We extend
+their symplectic argument to compact double coverings without properness,
+allowing a reductive center and a compact kernel.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+Let \(G/H\) be a homogeneous space of reductive type. Suppose that a
+discrete subgroup \(\Gamma<G\) acts properly discontinuously and
+cocompactly on it. How much of this action survives if we remove the
+unipotent radical of the Zariski closure of \(\Gamma\)? A second question
+is whether some connected reductive group acts properly and
+cocompactly on the same space. The distinction already appears on a
+group manifold. A small deformation of a surface lattice can have the
+whole left-right group as its Zariski closure. That group acts
+transitively with noncompact stabilizers, whereas the left factor acts
+simply transitively. We give the matrices in \sect{graphs}.
+
+We call \(\Gamma\backslash G/H\) a \emph{compact Clifford--Klein form}
+and allow finite stabilizers. A \emph{standard witness} is a closed
+connected reductive subgroup acting properly and cocompactly. Its
+uniform lattices give standard forms. Kobayashi's existence question
+allows the discrete group to change. For a finite nonempty family
+\(G/H_\alpha\), a common group must act on every member.
+
+\subsection{Levi projection}
+
+Our connected ambient groups are \(G=\mathbf G(\RR)^\circ\) for a real
+reductive linear algebraic group \(\mathbf G\), or closed connected
+matrix groups stable under inverse transpose. In the latter case all
+Zariski closures refer to that realization. A reductive subgroup is
+understood relative to \(G\). It is closed with finitely many components,
+and its identity component is conjugate to a subgroup stable under the
+chosen Cartan involution. We use the usual algebraic involution in the
+first setting, fixing the compact central torus and inverting the
+positive split center, and inverse transpose in the second.
+
+\begin{theorem}[Levi projection]\label{thm:levi}
+Suppose that \(\Gamma<G\) gives a compact form of \(G/H\) with
+\(H\) reductive. For any real algebraic Levi decomposition of the real
+Zariski closure of \(\Gamma\), write
+\[
+  \mathbf D=\mathbf L\ltimes\mathbf U,\qquad
+  \pi:\mathbf D\longrightarrow\mathbf L.
+\]
+Then \(\pi|_\Gamma\) is faithful, its image is discrete in \(G\), and
+\(\pi(\Gamma)\) acts properly discontinuously and cocompactly on \(G/H\).
+
+After passage to finite index, put \(L=\mathbf L(\RR)^\circ\) and let
+\(z:L\to\RR^a\) be translation on the Euclidean factor of its symmetric
+space. The image \(\Pi\) in \(L/Z(L)\) is discrete. The kernel
+\(N=\ker(\Gamma\to\Pi)\) is central in \(\Gamma\), and \(z\pi\)
+identifies \(N\) with a lattice in its real span.
+\end{theorem}
+
+This proves Kassel--Tholozan Conjecture~8.3 \cite{KT} in these
+settings. Only the additional description of the central kernel requires
+a finite-index convention for connected \(G\). For a disconnected
+ambient group with finitely many components we obtain a projection on
+one finite-index subgroup, as specified in \sect{family}.
+
+Kassel and Tholozan \cite[Lemma~8.4]{KT} relate the action conclusion
+to faithfulness under the assumption that the reductive image is
+discrete. Their Fact~8.5 concerns projection modulo the center, and
+Lemma~8.6 describes an alternative involving the unipotent radical.
+Their Theorem~1.20 treats the group manifold
+\((G_0\times G_0)/\operatorname{Diag}(G_0)\) for a simple \(G_0\)
+of restricted type \(A_2\). Another earlier case arises when the Cartan
+image of \(H\) is a union of chamber walls. In that case
+\cite[Theorem~1.11]{KT} characterizes compact forms by a parabolic
+Anosov condition and the dimension of the Gromov boundary.
+Semisimplification preserves this Anosov condition
+\cite[Proposition~1.8]{GGKW}, which gives sharpness
+\cite[Corollary~1.9]{GGKW}. The new image is
+discrete, and its finite kernel lies in a torsion-free real unipotent
+group. Thus the boundary dimension is unchanged and the criterion
+applies again. This covers the negative-line spaces below.
+
+The difficulty for a general \(H\) is to control both
+\(\Gamma\cap U\) and the translations in the center of \(L\), where
+\(U=\mathbf U(\RR)\). We evaluate an invariant form on one finite
+cycle. Its period persists under semisimplification, even before the
+image is known to be discrete. Two computations of the degree of this
+class force the unipotent kernel to vanish and give the full translation
+rank. Sections~\ref{sec:reduction}--\ref{sec:realizations} prove
+\thm{levi} without any wall hypothesis.
+
+\subsection{Negative lines}
+
+Write \(\HH^{p,q}\) for negative real lines in signature \((p,q+1)\).
+Throughout, \(r=q+1\) counts the negative coordinates of the ambient
+vector space. The stabilizer of a negative unit vector in
+\(\SO_0(p,r)\) is \(\SO_0(p,r-1)\) in the range considered here.
+
+\begin{theorem}[Non-existence]\label{thm:diagonal}
+For every \(r\ge3\) the space \(\HH^{r+1,r-1}\) has no compact
+Clifford--Klein form. In particular this excludes \(\HH^{8,6}\) in
+ambient signature \((8,7)\), without any Zariski-density assumption.
+\end{theorem}
+
+To locate the remaining signature, recall the necessary divisibility
+condition of Kassel, Morita and Tholozan \cite[(1.1), Theorem~1.7]{KMT},
+\[
+  2^{\nu(q)}\mid p,\qquad
+  \nu(q)=\#\{1\le j\le q:j\equiv0,1,2,4\pmod8\}.
+\]
+On our line \(p=q+2\), the divisors for \(q=2,\ldots,7\) are
+\(4,4,8,8,8,8\), leaving just \(q=2,6\). For \(8\le q\le15\) the
+divisor is at least \(16\) and already reaches \(32\) at \(q=9\).
+Increasing \(q\) by eight multiplies it by sixteen. Thus the only
+survivors are \(\HH^{4,2}\) and \(\HH^{8,6}\). Li and Riestenberg
+\cite[Theorem~A]{LR} exclude the former in full generality using split
+\(G_2\) geometry. Li's work \cite{Li} on simultaneous Anosov conditions
+involves an additional first-root gap. Our proof treats the entire
+line at once, including the remaining \(\HH^{8,6}\).
+
+There is a reason to distinguish incidence geometry from dynamics here.
+In signature \((8,7)\), identify the two summands with the octonions
+\(\mathbb O\) and their imaginary subspace. For \(a\in S^7\) the
+graphs of \(u\mapsto au\) are null. Differences of distinct maps are
+injective by multiplicativity of the norm. For two isometries \(A,B\)
+this also ensures opposition, since \(A^tBv=v\) forces \(Av=Bv\).
+At any fixed unit \(u\), evaluation permutes the unit sphere. Thus a
+sphere of opposite planes partitioning the null lines is possible.
+In Sections~\ref{sec:planes}--\ref{sec:positive} we use the group to
+cover such a sphere by small sets. Counting null lines in these sets
+and positive lines perpendicular to them gives incompatible estimates
+for the same sum over a word sphere.
+
+\begin{theorem}[Density]\label{thm:density}
+Let \(p>r\ge3\) and \(r\ne4\). Every discrete subgroup of
+\(\SO_0(p,r)\) giving a compact form of \(\HH^{p,r-1}\) is Zariski
+dense in \(\mathbf{SO}(p,r)\), even after passage to finite index.
+In particular there is no standard form in this range.
+\end{theorem}
+
+Equivalently the range for \(\HH^{p,q}\) is \(p>q+1\), \(q\ge2\),
+\(q\ne3\). The list of standard forms of Kobayashi and Yoshino
+\cite{KY} and Tojo's classification \cite{Tojo} already give the
+standard-form exclusion. The assertion here concerns \emph{every}
+discrete compact-form group. For instance, in ambient signature
+\((8,3)\) it requires density for a hypothetical compact form of
+\(\HH^{8,2}\). Existence in that case remains undecided here.
+
+For \(r=4\), existence is equivalent to \(4\mid p\). This follows
+already from the criterion in \cite{KMT} at \(q=3\) and Kulkarni's
+quaternionic construction \cite[Theorem~6.1]{Kul}. In particular
+\(\HH^{8,3}\) admits a standard form. Section~\ref{sec:density}
+recovers this equivalence and proves \thm{density} independently of
+\cite{KMT}. A compact dual reduces the possible proper Levi subgroups
+to sphere actions, and the boundary planes then impose a topological
+restriction on a complex sphere bundle.
+
+\subsection{A common reductive group}
+
+\begin{theorem}[Common standard witness]\label{thm:common}
+In the setting of \thm{levi}, suppose that the same discrete group
+acts properly and cocompactly on every member of a finite nonempty
+family \(G/H_\alpha\). If every noncompact simple factor of its Levi
+group \(L\) has real rank one, a single standard witness exists for
+the family.
+\end{theorem}
+
+In particular, for any finite product of linear real-rank-one simple
+groups, with compact factors and a split center allowed, existence of a
+common discrete compact form is equivalent to existence of a common
+standard witness. The stabilizers are arbitrary relative reductive
+subgroups. For the reverse implication take one uniform lattice in the
+witness. The classical lattice theorem \cite{Lat} applies to the
+semisimple part. Multiply by a full lattice in the vector center and
+take the trivial subgroup in the compact central torus. The finite
+central kernel of multiplication preserves discreteness and uniformity.
+
+The bridge from \thm{levi} to Theorems~\ref{thm:density}
+and~\ref{thm:common} is a transitivity statement.
+Mehdi and Olbrich \cite[Proposition~2.4]{MO}
+(\arxiv{2607.25528v1}, 28 July 2026) already settled Question~1
+of Boche\'nski and Tralle \cite{BT} in the standard-form setting.
+They construct a symplectic quotient and transverse Lagrangians from a
+missing compact direction. The Levi obtained here may act
+nonproperly. In \sect{cover} we give a self-contained extension of the
+transitivity conclusion to
+\[
+         G=LCH,\quad C\text{ compact}\qquad\Longrightarrow\qquad
+         G=(LJ)H,
+\]
+where \(J\) is the connected compact kernel of the symmetric-space
+action and \(G\) may have a reductive center. The extension is needed
+for both the density proof and the product theorem.
+
+To prove \thm{common}, we must still find a subgroup of the transitive
+group that acts properly. In \sect{products}, a degree argument selects
+coordinates on which the discrete group projects to a uniform lattice.
+Different stabilizers can require different projections. Strong rigidity
+determines their common nonsurface factors. A count of surface group
+orbits shows that a single isometric diagonal works in each remaining
+class. We also give two reductions in higher rank. The unrestricted
+higher-rank existence question remains open here.
+
+\paragraph{Proof dependencies.}
+The proofs are self-contained relative to the classical and published
+results cited where they enter. No unrefereed preprint from 2025 or
+2026 is used as a proof premise. In particular, we prove the boundary
+and sharpness statements needed here, construct the period, and give
+the full compact-covering argument. The recent comparisons above serve
+to identify the precise scope and history of the results.
+
+\section{Opposite planes and uniform shadows}\label{sec:planes}
+
+Write \(V=\RR^p\oplus\RR^r\), \(Q(x,y)=|x|^2-|y|^2\), \(p>r\ge3\), \(m=p-r\). We denote the
+space of negative lines by \(\HH^{p,r-1}\). Thus \(r\) counts negative coordinates in \(V\).
+Its unit hyperboloid \(X_-=\{Q=-1\}\) is a double cover of the line space. Passage to this
+cover, lifting a projective group through the finite orthogonal kernel, and restriction to
+the identity component preserve properness and cocompactness. Indeed finite covers are
+proper, compact sets have compact inverse images, a finite kernel gives only finitely many
+lifts, and finitely many coset representatives enlarge a compact covering set by a finite
+union.
+
+Assume that \(\Gamma<\SO_0(p,r)\) acts discretely, properly and cocompactly on \(X_-\). We
+prove that its limiting fast planes form a sphere, partition the null lines and admit covers
+by shadows of uniformly bounded multiplicity. No algebraic density is assumed.
+
+For these spaces the Anosov description and the fibration of the projective
+null cone by maximal null planes occur in Kassel and Tholozan
+\cite[Theorem~1.11 and Corollary~4.9]{KT}. We give the construction
+with quantitative control of the graph charts. We will need both a
+cover for every sufficiently large word length and a multiplicity
+bound for each fixed chart size.
+
+\subsection{The last singular-value gap}\label{sec:gap}
+
+Choose a Cartan decomposition of each \(g\), with input and output rotations in
+\(\SO(p)\times\SO(r)\). In Euclidean orthonormal Witt coordinates \((v,z,w_0)\) obtained by
+taking the sum and difference of each paired positive and negative coordinate divided by
+\(\sqrt2\), the middle factor is
+\[
+\begin{gathered} Q=2v\cdot w_0+|z|^2,\qquad
+(v,z,w_0)\longmapsto(D^{-1}v,z,Dw_0),\\
+ D=\operatorname{diag}(e^{-x_1},\ldots,e^{-x_r}),\quad x_1\ge\cdots\ge x_r\ge0 . \end{gathered}
+\]
+Put \(S(g)=\sum_i x_i(g)\) and \(d_r(g)=\|D\|=e^{-x_r(g)}\). Use the Euclidean operator
+norm. For \(c\) in a fixed compact covering set \(C\subset X_-\), \(2|v||w_0|\ge1\) after
+every input rotation. Thus \(\|gc\|\ge c_0 e^{x_r(g)}\) for a uniform \(0<c_0\le1\). All
+\(x_r\)-sublevels in \(\Gamma\) are finite. In fact a unit negative vector on the slowest
+boost axis maps into a bounded ball on each sublevel, so the corresponding compact subsets
+of \(X_-\) have finite transporter.
+
+Let \(C_0=-\log c_0\). For \(0\le t\le x_r(g)\) take the negative unit vector on the last
+axis, apply the boost of time \(t\) only on that axis and then the output rotation. The
+resulting \(y\) satisfies \(\|y\|\le e^t\), \(\|g^{-1}y\|\le e^{x_r(g)-t}\). Write
+\(y=\alpha c\) with \(\alpha\in\Gamma,\ c\in C\). The preceding lower bound, also for
+\(g^{-1}\alpha\), gives
+\[
+ x_r(\alpha)\le t+C_0,\qquad x_r(\alpha^{-1}g)\le x_r(g)-t+C_0 .
+\]
+The parameters are inversion invariant. Use \(t=C_0+1\) when \(x_r(g)>2C_0+1\). Each step
+removes a factor in the finite symmetric sublevel of radius \(2C_0+1\) and decreases the
+residual parameter by at least one. With this generating set, \(|g|\le x_r(g)+1\). Order
+singular values from largest to smallest. Since \(m>0\), we have \(\sigma_{r+1}=1\), and the
+singular-value ratio \(\sigma_{r+1}/\sigma_r=e^{-x_r}\) is at most \(e^{1-|g|}\).
+
+\subsection{The boundary of the group}\label{sec:boundary}
+
+For a long element let \(U(g)\) be its output fast \(r\)-plane, and \(R_g=U(g^{-1})\) the
+incoming contracting plane. Both are totally null. The slow input space is
+\(R_g^{\perp_Q}\), the sum of the middle and contracting spaces. Write \(\Lambda\) for the
+accumulation set of \(U(g)\) as \(|g|\to\infty\). Call two maximal null planes opposite when
+their mutual bilinear pairing is nonsingular.
+
+We use the dominated splitting results of Bochi, Potrie and Sambarino \cite[Theorem~3.2,
+Lemmas~2.5 and 4.7, Remark~4.8]{BPS}, with numbering as in the author text. These results
+give hyperbolicity of the group, continuous equivariant limits \(\xi\) of fast planes on
+geodesic rays and the following uniform angle estimate. Whenever \(|gh|=|g|+|h|\) with both
+factors sufficiently long, \(U(h)\) makes angle bounded below away from zero with
+\(R_g^{\perp_Q}\). Indeed read a geodesic word for \(gh\) in order of application to a
+vector, with \(h\) first. Every contiguous product has the word length of the subword and
+hence the same domination constants, and the generators and their inverses have bounded
+norm. If the final endpoint of the indexing interval in their Lemma~2.5 requires one more
+matrix, append the identity. This costs at most a factor of \(e\) in the domination
+constant.
+
+We record the convergence and incidence properties explicitly.
+
+\begin{enumerate}
+\item If vertices \(g_j\) tend to a boundary point, take geodesics from \(1\) to \(g_j\).
+Every subsequence has a further subsequence converging on finite initial segments to a ray
+to that point. Along a geodesic the change of the fast plane between consecutive prefixes of
+lengths \(k,k+1\) is at most \(C e^{-k}\) for large \(k\), by \cite[Lemma~A.4]{BPS} for
+right multiplication by a generator. The uniform summable tail gives \(U(g_j)\to\xi(\lim
+g_j)\). Compactness of the hyperbolic compactification now gives
+\(\Lambda=\xi(\partial\Gamma)\).
+\item Two distinct ideal points are joined by a bi-infinite geodesic in the locally finite
+hyperbolic Cayley graph. Translate a vertex to \(1\). For vertices \(a,b\) on opposite rays,
+\(|a^{-1}b|=|a|+|b|\). Apply the angle estimate with \(g=a^{-1}, h=b\). In the limit the
+second plane is transverse to the form-orthogonal complement of the first. Equivariance and
+preservation of \(Q\) give opposition for the original pair. Hence \(\xi\) is injective and
+is a homeomorphism onto \(\Lambda\).
+\item Every null direction is the projective limit of unbounded unit negative vectors (use
+\((s x,\sqrt{1+s^2}\,u)\) for unit \(x,u\)). Write these vectors \(g_j c_j\) with \(c_j\in
+C\). The components outside \(U(g_j)\) are bounded by the boost formula, so a limiting plane
+contains the direction. Two opposite planes meet only in zero. Every maximal null plane
+\(L\) is the graph of an isometric embedding \(A_L:\RR^r\to\RR^p\), since negative
+projection is injective and dimensions agree. For each unit \(u\) the evaluation \(L\mapsto
+A_Lu\) is therefore a continuous bijection of \(\Lambda\) onto \(S^{p-1}\), hence a
+homeomorphism. This also excludes elementary groups. On the oriented null directions the
+incidence map \((L,u)\mapsto(A_Lu,u)\) is a homeomorphism by compactness.
+\end{enumerate}
+
+\subsection{Graph coordinates and shadows}\label{sec:shadows}
+
+In the input coordinates a plane transverse to \(R_g^{\perp_Q}\) has equations
+\[
+ z=Tv,\qquad w_0=Wv,\qquad W=B-\tfrac12T^tT,\qquad B^t=-B .
+\]
+The formula follows from \(W+W^t=-T^tT\). For \(M>0\), let the \emph{shadow} \(U_g(M)\)
+consist of the images under \(g\) of planes in \(\Lambda\) with \(\|T\|,\|B\|\le M\). These
+are compact subsets of \(\Lambda\) because bounded graph matrices form a compact chart
+portion. In output coordinates the new matrices are \(TD,DBD\) and the full last matrix is
+\(DWD\).
+
+There exists \(M_0\) such that
+\[
+               \Lambda=\bigcup_{|g|=n} U_g(M_0)
+              \qquad\text{for all sufficiently large }n.
+\] On a ray to a given plane take the prefix \(g\) of the prescribed length. For the tail
+vertices \(h\), the angle estimate and boundary convergence give uniform transversality of
+the limit \(g^{-1}L\) to \(R_g^{\perp_Q}\). The inverse of the expanding projection on that
+plane is uniformly bounded by the reciprocal sine of the angle, bounding the graph matrices.
+
+For each fixed \(M\) there is a multiplicity bound \(C_M\) independent of the word sphere.
+We identify planes of \(\Lambda\) with boundary points and write \((\,\cdot\mid\cdot\,)_1\)
+for the Gromov product based at the identity. If \(L\in U_g(M)\) then the Gromov product
+\((g^{-1}\mid g^{-1}L)_1\) is uniformly bounded, using the boundary identification.
+Otherwise a subsequence of both entries converges to the same boundary point. The incoming
+planes then tend to the same plane as \(g^{-1}L\), impossible since bounded graphs keep a
+uniformly positive angle with \(R_g^{\perp_Q}\) and a null plane lies in its own
+form-orthogonal complement. By thin triangles the product bound puts \(1\) within bounded
+distance of a geodesic from \(g^{-1}\) to \(g^{-1}L\). Translate by \(g\). Rays from \(1\)
+to \(L\) fellow travel uniformly, so all such \(g\) of length \(n\) lie in a ball of bounded
+radius about the vertex at time \(n\) of one fixed ray. Local finiteness and translation
+invariance give \(C_M\).
+
+\section{Counting null lines}\label{sec:null}
+
+Let \(\mu\) be the image of the product of the round probability measures
+on \(S^{p-1}\times S^{r-1}\) under the inverse of the incidence
+homeomorphism of \sect{boundary}, followed by projection to \(\Lambda\).
+Thus \(\mu(U)\) counts oriented null directions belonging to planes in \(U\).
+Put \(b=p-2\).
+
+\begin{lemma}[Null lines]\label{lem:null}
+For each \(M>0\) there is \(C(M)\) such that for all long \(g\)
+\[
+                  \mu(U_g(M))\le C(M)\det D\,d_r(g)^b .
+\]
+\end{lemma}
+
+\begin{proof}
+We compute in a smooth chart of the null cone. This avoids assuming any smoothness of the
+map which assigns a plane to a line.
+
+Normalize the expanding component to a unit vector \(u\). An oriented null ray in this chart
+is represented uniquely by
+\[
+ (u,z',s'-|z'|^2u/2),\qquad s'\in u^\perp .
+\]
+The round product is a smooth positive density in these coordinates relative to
+\(du\,dz'\,ds'\), bounded above on bounded sets uniformly under the compact rotations.
+Indeed conversion to the round section just divides by the length of the negative component,
+equal to the positive length, and the inverse divides by the expanding length. Local
+orthonormal frames of \(u^\perp\) give ordinary smooth coordinate changes.
+
+For each fixed outgoing \(u\) put \(\rho=|Du|\), \(v=Du/\rho\). The incoming ray then has
+expanding component \(v\) after normalization. Its free coordinates \((z,s)\in\RR^m\times
+v^\perp\) have uniformly bounded norm on the input patch, since \(z=Tv,\
+s=\operatorname{pr}_{v^\perp} Wv\). The map from these variables to the output slice is
+\[
+ z'=\rho z,\qquad
+ s'=\rho\,\operatorname{pr}_{u^\perp}D(s-|z|^2v/2).
+\]
+In fact \(D(v^\perp)=u^\perp\), since \(D^t u=\rho v\). In orthonormal frames completed by
+\(v\) and \(u\) the last diagonal entry of \(D\) is \(\rho\) and the rest of its last row is
+zero. In particular, the absolute determinant on \(v^\perp\to u^\perp\) is \(\det D/\rho\).
+Thus the slice map is triangular, bijective and has absolute Jacobian
+\begin{equation}
+        \rho^m\,\rho^{r-1}\frac{\det D}{\rho}
+                      =\det D\,|Du|^{p-2}.\label{eq:jac}
+\end{equation}
+All output coordinates stay uniformly bounded. Every output ray in a shadow has nonzero
+expanding projection by the graph description. Its preimage belongs to the input plane of
+that graph. Thus all output rays in the shadow lie in the image of the fixed bounded input
+balls on each slice. The incidence preimage of a compact shadow is compact, so Fubini
+applies. Keeping the outgoing angular measure fixed, integrate over \(u\), using \(|Du|\le
+d_r(g)\). This proves the estimate.
+\end{proof}
+
+Combining \lemref{null} with the covering in \sect{shadows} gives, for all
+large \(n\),
+\begin{equation}
+ 1\le\sum_{|g|=n}\mu(U_g(M_0))
+ \le C\sum_{|g|=n}e^{-S(g)-b x_r(g)}.\label{eq:covering}
+\end{equation}
+
+\section{Counting positive lines}\label{sec:positive}
+
+We now prove \thm{diagonal}. The key difference between the two
+counts is a factor of \(d_r(g)^{p-2}\). It occurs in the upper bound
+for null lines and is absent from the lower bound for perpendicular
+positive lines. In particular the argument for \(\HH^{8,6}\)
+uses the same estimates as that for \(\HH^{4,2}\), previously
+settled by Li and Riestenberg \cite[Theorem~A]{LR}.
+
+Assume a compact quotient exists for \(p=r+1\). By \sect{planes} we can work in the identity
+component on unit vectors. Here \(m=1\) and \(\Lambda\) is a topological \(r\)-sphere. If
+\(p\) is odd, the evaluations at \(\cos t\,e_1+\sin t\,e_2\) for \(0\le t\le\pi\), composed
+with the inverse evaluation at \(e_1\), give a homotopy from the identity to the antipodal
+map on \(S^{p-1}\). Their degrees \(1\) and \((-1)^p\) differ. Thus \(p\) is even and \(r\)
+is odd.
+
+\subsection{Multiplicity of perpendicular incidence}\label{sec:multiplicity}
+
+For a compact patch \(U\subset\Lambda\) let
+\[
+    I(U)=\{[v]:Q(v)>0,\ v\perp_Q L\text{ for some }L\in U\}.
+\]
+Use ordinary round projective probability \(\omega\) on \(\mathbb P(V)\), restricted to
+positive lines. The incidence sets are relatively closed in the positive locus by
+compactness of \(U\). Each positive line is perpendicular to at most two members of
+\(\Lambda\). Indeed its orthogonal complement has signature \((r,r)\). Two such members, if
+present, give complementary null summands there. A third opposite to both would be the graph
+of an invertible skew map between the two summands in dual bases. This is impossible for odd
+\(r\), since \(\det B=\det B^t=\det(-B)=-\det B\) for a skew matrix of that size.
+Consequently for every fixed \(M\),
+\begin{equation}
+                  \sum_{|g|=n}\omega(I(U_g(M)))\le 2C_M,\label{eq:twice}
+\end{equation}
+where \(C_M\) bounds the original shadow overlap at each plane. The same two planes must
+account for \emph{all} the shadows through a given positive line.
+
+\subsection{A uniform lower volume bound in moving charts}\label{sec:moving}
+
+\begin{lemma}[Positive lines]\label{lem:positive}
+There are fixed \(M,c>0\) such that for all sufficiently long \(g\)
+\begin{equation}
+                     \omega(I(U_g(M)))\ge c\det D=c e^{-S(g)}.\label{eq:lower}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose no such constants exist. Choose \(|g_i|\ge i\) for which the
+ratio of the left side to \(\det D_i\) is less than \(1/i\) for \(M=i\), and pass to a
+subsequence on which both rotations converge. In the limiting input chart, the incoming
+plane \(R\) belongs to \(\Lambda\), and
+\[
+            L\longmapsto T_L^t\in\RR^r,\qquad L\in\Lambda\setminus\{R\},
+\]
+is injective. Equal horizontal rows would leave two graphs differing by a skew matrix, with
+a nonzero kernel, so the graphs would have a common nonzero vector. This graph-coordinate
+map is continuous on the punctured sphere, since all planes there are opposite to \(R\).
+Both source and target have dimension \(r=p-1\), so invariance of domain makes this a
+homeomorphism onto an open set.
+
+Lift a closed ball \(K=\overline B(a,\eta)\) of positive radius inside that set by this
+inverse, denoting the lift by \(L(t)\). Every plane of this patch is transverse to
+\(R^{\perp_Q}\) by opposition. The smallest singular value of its expanding projection has
+positive minimum, and hence stays bounded below for the converging input rotations. On this
+fixed compact patch the moving input matrices \(T_i(t),W_i(t)\) stay bounded and
+\(T_i(t)^t\to t\) uniformly. In particular the skew matrices \(B_i=W_i+T_i^tT_i/2\) are
+bounded too. Thus \(g_i L(t)\in U_{g_i}(i)\) for every \(t\in K\) once \(i\) is large.
+
+In the output Witt chart consider the projective vector \(v_+=(u,1,w_0)\), \(|u|\le1\). The
+single positive middle coordinate fixes the projective scale. Orthogonality to the whole
+plane \(g_i L(t)\) is exactly
+\[
+                w_0=-D_i\big(T_i(t)^t+W_i(t)^t D_i u\big).
+\]
+The expression in parentheses, as a map of \(t\in K\), converges uniformly to the identity,
+uniformly also in \(u\). Its image contains \(\overline B(a,\eta/2)\) for all large \(i\).
+Indeed if the map is \(t+e(t)\) with \(\sup|e|<\eta/2\), then \(t\mapsto y-e(t)\) takes
+\(K\) into itself for every such \(y\), so Brouwer's fixed point theorem applies.
+
+Thus the incidence set contains the full product of the unit \(u\)-ball and \(-D_i\overline
+B(a,\eta/2)\) in the \(w_0\) coordinates. All these projective lines are positive for large
+\(i\), since \(Q(v_+)=1+2u\cdot w_0\) and the second term tends uniformly to zero. The
+smooth projective density is bounded below on this compact coordinate range, independently
+of the rotations. The product has coordinate volume a fixed positive constant times \(\det
+D_i\), contradicting the choice of the sequence.
+\end{proof}
+
+\paragraph{Conclusion of the proof of \thm{diagonal}.}
+The parameter \(M\) in \lemref{positive} can differ from \(M_0\). Use that same \(M\) in
+\eqref{eq:twice}. The two estimates give a uniform upper bound on \(\sum_{|g|=n}e^{-S(g)}\).
+But \eqref{eq:covering} gives
+\[
+       \sum_{|g|=n}e^{-S(g)}
+          =\sum_{|g|=n}e^{-S(g)-b x_r(g)}e^{b x_r(g)}
+          \ge c' e^{b(n-1)}\longrightarrow\infty.
+\]
+Here \(x_r(g)\ge n-1\) and \(b=r-1>0\). This contradiction proves \thm{diagonal}.\qed
+
+\section{Levi projection and passage to finite index}\label{sec:reduction}
+
+We turn to \thm{levi}, first for \(G=\mathbf G(\RR)^\circ\).
+This argument is independent of the geometry of negative lines.
+Write \(\mathbf D=\mathbf L\ltimes\mathbf U\) as in the theorem. A
+superscript \(\circ\) on a boldface group denotes the algebraic identity
+component. On a Lie group it denotes the ordinary identity component.
+
+To see the role of the center, consider an irrational rotation \(R\)
+of the circle and the cyclic subgroup generated by \((R,1)\) in
+\(\SO(2)\times\RR\), with the second factor additive.
+It is discrete but its rotation image is dense. Discreteness after
+one projection gives little information about the other. In our
+problem the period will force every independent direction of the
+kernel modulo the unipotent part to contribute an independent real
+translation.
+
+We use the compact transporter criterion for properness. For compact
+\(C_1,C_2\) in the space, the elements taking some point of \(C_1\)
+into \(C_2\) must form a compact set, finite for discrete groups.
+Cocompactness means coverage by translates of a compact set. This is
+equivalent here to compactness of the orbit space, by local compactness
+and openness of the quotient map. We can put the stabilizer in
+Cartan-stable position by conjugacy, which gives an equivariantly
+isomorphic homogeneous space.
+
+\paragraph{Components and torsion.}
+We use the characteristic-zero Levi theorem for linear algebraic groups, with reductive
+quotient allowed to be disconnected. The real unipotent radical \(U=\mathbf U(\RR)\) is
+connected and torsion free by exponential coordinates. It lies in \(G\), so \(\pi(\gamma)\)
+lies in \(G\) for every original \(\gamma\). The unipotent radical of \(\mathbf D^\circ\) is
+characteristic there and thus normal in \(\mathbf D\). Conversely \(\mathbf U\) is
+connected, so these radicals agree, and the given projection restricts to its Levi
+projection onto \(\mathbf L^\circ\).
+
+Replace \(H\) by \(H^\circ\) using the proper finite cover \(G/H^\circ\to G/H\). The group
+\(\Gamma\) is finitely generated. Take a relatively compact open covering set whose
+translates cover the connected space. Their overlap graph is connected, and properness gives
+finitely many relative group elements across its edges. Paths give the generating assertion.
+
+Selberg's lemma and finiteness of the real components permit a torsion-free finite-index
+subgroup in \(\mathbf D(\RR)^\circ\). Put \(L=\mathbf L(\RR)^\circ\), so that the restricted
+projection lands in \(L\). The Zariski closure of the subgroup is \(\mathbf D^\circ\), since
+finitely many translates of the closure cover \(\mathbf D\), and the algebraic identity
+component is irreducible. This remains so under every further finite-index passage. The
+projected image is therefore Zariski dense in \(\mathbf L^\circ\). We keep the notation
+\(\Gamma\) for such a subgroup.
+
+The reductions are reversible. A kernel element of the original projection has a positive
+power in the restricted kernel and belongs to \(U\), so injectivity there implies
+injectivity everywhere. Finitely many translates of a closed discrete subgroup remain closed
+and discrete. The transporter test for properness passes to finite extensions by translating
+the compact test sets, and cocompactness descends. For the stabilizer cover project compact
+sets from upstairs, and lift compact sets downstairs by taking their full compact inverse
+images. An overlap downstairs for the latter test lifts because these inverse images contain
+entire fibers. These arguments apply to a finite family at once.
+
+\section{A period that persists under semisimplification}\label{sec:period}
+We need a class of the full cohomological dimension of \(\Gamma\)
+which can be evaluated even on a representation with nondiscrete
+image. Fiber integration produces its differential form, and a
+finite cycle detects its persistence.
+
+\subsection{The top cohomology of a compact form}
+
+Fix the maximal compact group \(K\) for the chosen Cartan involution, put \(K_H=K\cap H\), and let
+\[
+ d=\dim(G/K)-\dim(H/K_H),\qquad q=\dim(K/K_H).
+\]
+Here \(q\) denotes the fiber dimension for this calculation. Use ordinary cohomology of
+discrete groups over \(\RR\), and let \(\cdim\) denote cohomological dimension over \(\RR\),
+allowing arbitrary modules.
+
+\begin{lemma}[Top cohomology]\label{lem:top}
+Let \(H\) be connected and Cartan stable. If a torsion-free discrete
+group \(\Gamma<G\) acts properly on \(G/H\), then \(\cdim\Gamma\le d\).
+The quotient is compact if and only if \(H^d(\Gamma;\RR)\ne0\).
+In that case \(\cdim\Gamma=d\) and \(H^d(\Gamma;\RR)\simeq\RR\).
+\end{lemma}
+
+\begin{proof}
+The spaces
+\[
+ B=\Gamma\backslash G/K,\qquad E=\Gamma\backslash G/K_H,
+ \qquad M=\Gamma\backslash G/H
+\]
+are smooth manifolds. Properness gives finite point stabilizers, killed by torsion-freeness.
+The base \(B\) is a classifying space, \(E\to M\) has contractible fiber, and \(E\to B\) has
+compact oriented fiber \(K/K_H\) with trivial orientation monodromy. The bundles are
+associated to principal bundles with structure groups \(H\) and \(K\), respectively. In
+particular \(G/K\) and \(H/K_H\) are contractible by polar decomposition. Here \(K,K_H\) are
+connected by Cartan decomposition. The manifold \(M\) has dimension \(d+q\) and carries the
+descended \(G\)-invariant volume form, since the groups are connected and unimodular.
+
+Since \(B\) has a finite-dimensional CW model, \(s=\cdim_{\RR}\Gamma\) is finite. For a
+virtually torsion-free group this computation on a torsion-free subgroup gives the real
+virtual cohomological dimension. Over \(\RR\) restriction preserves the dimension at finite
+index by restriction of resolutions in one direction and restriction followed by transfer in
+the other. All subsequent dimension equalities use this coefficient field.
+
+In the cohomological Serre spectral sequence of \(E\to B\) with a pulled-back module
+realizing \(s\), the nonzero term in bidegree \((s,q)\) survives. An incoming differential
+on page \(j\ge2\) comes from height \(q+j-1\), and an outgoing one lands in column \(s+j\).
+The local system in that corner is the given module tensored with the trivial top fiber
+line. In fact the fiber is a finite CW complex, so ordinary cohomology of the fiber with the
+restricted constant coefficient module is its real cohomology tensored with that module,
+even for an infinite-dimensional module. All columns past \(s\) vanish for every local
+system on \(B\). The equivalence \(E\simeq M\) transports the pulled-back local system to
+\(M\), whose cohomology vanishes above dimension \(d+q\). Thus \(s\le d\) even without
+cocompactness.
+
+For trivial coefficients only the corner \((d,q)\) can contribute
+to total degree \(d+q\). No differential reaches or leaves it,
+whether or not the quotient is compact. Its edge map, integration along
+the oriented compact fiber, therefore gives
+\[
+ H^{d+q}(M;\RR)\ \simeq\ H^{d+q}(E;\RR)
+   \ \simeq\ H^d(B;\RR)=H^d(\Gamma;\RR).
+\]
+Ordinary top cohomology of the connected oriented manifold \(M\) is
+\(\RR\) if \(M\) is compact and zero otherwise. In the compact case
+the nonvanishing also forces \(s=d\).
+\end{proof}
+
+An immediate consequence will be useful. If the same abstract group acts
+discretely, faithfully and properly on \(G/H\) via a second representation,
+compactness of the first quotient implies compactness of the second.
+
+\subsection{The volume class and its periods}
+
+Return to the compact quotient. On \(X=G/K\) the \(G\)-invariant closed form
+\begin{equation}
+            \Omega=\int_{G/K_H\to G/K}
+                     (G/K_H\to G/H)^*\operatorname{vol}_{G/H}\label{eq:omega}
+\end{equation}
+gives a nonzero class on \(B\). The pullback to \(E\) of the volume class on \(M\) is
+nonzero by the contractible fiber, and fiber integration commutes with descent by local
+triviality. This is the volume construction of Tholozan \cite{T}. Wu and Peng
+\cite{WP} study a related oriented period under a mass constraint.
+No such constraint is imposed here.
+
+For any representation \(\rho:\Gamma\to G\) there is a class \(\Omega_\rho\in
+H^d(\Gamma;\RR)\), including for nondiscrete \(\rho\). One can pull back along a
+\(\rho\)-equivariant map of the contractible free \(\Gamma\)-space to \(X\), unique up to
+equivariant homotopy. Concretely in the homogeneous bar complex, integrate over the simplex
+straightened from the vertices \(\rho(\gamma_i)o\), \(o=K\). For smooth face-compatible
+simplices one may take the minimizer of the barycentrically weighted sum of squared
+distances to the vertices. Strict convexity, properness and the positive Hessian on the
+Hadamard space give uniqueness and smooth dependence, also up to each face by the implicit
+function theorem. Stokes gives a cocycle. A change of \(o\) gives a prism homotopy, so
+conjugation of \(\rho\) leaves every period fixed.
+
+Each period on a fixed finite bar cycle is continuous in \(\rho\). For the inclusion
+\(\iota\), \eqref{eq:omega} has a nonzero such period by the universal coefficient theorem.
+
+For clarity, the equivariant simplex construction gives a map from the contractible bar
+construction into \(X\). Its face restrictions agree because adding a vertex of weight zero
+does not affect the minimizer. For the inclusion the quotient map of this model to \(B\)
+induces the identity on \(\Gamma\) and is a homotopy equivalence of classifying spaces.
+Integration is thus the ordinary de Rham pairing with the descended class. For an arbitrary
+representation we can equivalently use a smooth equivariant map from \(G/K\) with its
+original free action. Such maps exist by local sections and a smooth partition of unity on
+\(B\), taking the same barycentric minimizers in the fibers of the associated flat bundle.
+Pointwise geodesics give equivariant homotopies, so both descriptions yield the same class.
+
+The semisimplification \(\rho_0=\pi\iota\) lies in the closure of the \(G\)-conjugacy orbit
+of \(\iota\) \cite[\S2.5.4]{GGKW}. Here we apply the real reductive orbit-closure assertion
+to the inclusion with algebraic closure \(\mathbf D^\circ\). Any two real Levi choices
+differ by unipotent conjugacy in \(G\). Hence
+\begin{equation}
+                          \Omega_{\rho_0}\ne0.\label{eq:survival}
+\end{equation}
+This uses continuity on \emph{one finite cycle}. No continuity of the topology or volume of
+a family of quotient manifolds is needed.
+
+\section{Discreteness modulo the center and the kernel dimension}\label{sec:kernel}
+
+Let \(\Pi\) be the image of \(\Gamma\) in \(L/Z(L)\), with kernel \(N\).
+The distinction between this projection and projection to \(L\)
+is central to Kassel and Tholozan \cite[Fact~8.5 and Lemma~8.6]{KT}.
+We prove the discreteness assertion needed here by a commutator argument
+in the spirit of Auslander \cite{Aus,R}. We use the Levi of the actual
+Zariski closure, so that the normalizations below give ideals even in
+the presence of compact factors.
+
+\subsection{Discreteness of the adjoint projection}
+
+Put \(S_L=[L,L]\), a connected linear semisimple group with finite center, mapping onto
+\(L/Z(L)\) with finite kernel. The commutator group \(\Gamma'\) lies in \([L,L]\ltimes U\).
+If the closure of its projection to \([L,L]\) had a positive-dimensional identity component
+\(T\), its Lie algebra would be an ideal. Indeed \(\pi(\Gamma)\) normalizes it and the
+stabilizer of a subspace under the adjoint representation is algebraic, so density gives
+invariance under \(L\). The ideal is a sum of simple ideals of \(\operatorname{Lie}(S_L)\),
+so \(T\) is semisimple with finite center. This works for compact as well as noncompact
+ideals.
+
+Choose finitely many elements of \(\Gamma'\) whose projections \(s_i\) are in \(T\), as
+close to the identity as needed and with logarithms spanning \(\operatorname{Lie}(T)\). This
+is possible by density in the closure and openness of its identity component.
+
+Form nested commutators starting with any of the finitely many chosen lifts \(g_i\) and
+repeatedly replacing the current element \(g\) by \([g_i,g]=g_i g g_i^{-1}g^{-1}\), where
+the \(g_i\) are the chosen lifts. The projections stay in a small neighborhood and tend
+uniformly to the identity. Indeed in logarithmic coordinates the derivative of this
+operation at the identity is \(\Ad(s_i)-1\), and on a common small ball in \(T\) the
+derivative norm is at most \(1/2\) by smoothness and the map \(h\mapsto[1,h]=1\) being
+constant.
+
+We claim the lifts also tend uniformly to the identity. To see this take successive
+quotients by the descending central series \(U_1=U,\ U_{j+1}=[U,U_j]\). If convergence holds
+modulo \(U_j\), in the next quotient write \(g=v h\) with \(v\in U_j/U_{j+1}\) and \(h\) a
+local lift tending uniformly to the identity. The vector group \(U_j/U_{j+1}\) is central in
+\(U/U_{j+1}\). In this quotient
+\[
+             [g_i,vh]=(\Ad(s_i)v)\,[g_i,h]\,v^{-1},
+\]
+where the outer factors are written in vector coordinates. Moving the last one to the front
+gives the coefficient \(\Ad(s_i)-\Ad([s_i,\bar h])\) on \(v\), where \(\bar h\) denotes the
+semisimple projection. Its norm is eventually at most \(1/2\) by choosing the original
+neighborhood small on the finitely many layers. In detail, the error is \([g_i,h]\) times
+the inverse of the chosen section at its image modulo \(U_j\), expressed in the vector
+layer. This error tends uniformly to zero by continuity of the local lifts and finiteness of
+the \(g_i\). Thus the maximum vector norm at depth \(n+1\) is at most half the previous
+maximum plus \(o(1)\), proving convergence by induction.
+
+By discreteness all sufficiently deep commutators vanish. A longest one with nontrivial
+projection centralizes every \(s_i\) after projection. Hence it fixes their logarithms by
+the adjoint action, using exponential coordinates sufficiently close to the identity, and is
+central in \(T\), since those logarithms span and \(T\) is connected. Our neighborhood
+avoids the other central elements, a contradiction. Thus the projected commutator group is
+discrete in \([L,L]\) and stays discrete under the finite central quotient to \(L/Z(L)\).
+
+The commutator of two elements of \(\overline\Pi\) belongs to the closed discrete projected
+commutator subgroup by continuity. On the product of identity components this map is
+therefore constant at \(1\). Thus \((\overline\Pi)^\circ\) is abelian. Its Lie algebra is
+invariant under \(\Ad\Pi\), hence by Zariski density is an abelian ideal of the semisimple
+quotient algebra. It vanishes. A closed Lie subgroup with zero Lie algebra is discrete,
+proving the assertion for \(\Pi\).
+
+\subsection{The two parts of the kernel}
+
+Pass once more to finite index so that \(\Pi\) is torsion free, using finite generation and
+linearity. Use \eqref{eq:omega}--\eqref{eq:survival} for this finite-index subgroup, which
+still has compact quotient. Let \(Y\) be the symmetric space of \(L/Z(L)\), with any compact
+factors acting trivially. The transitive ambient action on \(Y\) is proper by compactness of
+the stabilizer. Its restriction to the closed subgroup \(\Pi\) is proper, and freeness
+follows from torsion-freeness. Thus \(\ell=\cdim\,\Pi<\infty\).
+
+Put
+\[
+             P=\Gamma\cap U,\qquad F=N/P .
+\]
+By the nilpotent lattice theorem of Mal'cev \cite{R} for discrete subgroups of simply
+connected nilpotent Lie groups, \(P\) is a uniform lattice in a connected subgroup \(W<U\),
+its real unipotent algebraic hull. In exponential coordinates this is the subgroup given by
+the Lie algebra generated by \(\log P\). Indeed the subgroup given by that Lie algebra is
+algebraic by the polynomial exponential and logarithm. Every algebraic subgroup containing
+\(P\) contains each one-parameter group through an element of \(P\) by polynomiality on its
+integral powers. Thus \(W\) is the real group of the algebraic closure \(\mathbf W\) of
+\(P\). Its algebraic normalizer contains \(\Gamma\), hence \(\mathbf D^\circ\). In
+particular conjugation by \(N\) preserves orientation on \(W\), since \(N\subset\mathbf
+D(\RR)^\circ\) and the sign of the determinant on \(\operatorname{Lie}(W)\) is constant on
+this connected real group. The case \(W=1\) is allowed. Write \(u=\dim W\).
+
+The group \(F\) is abelian since \(\pi(N)\subset Z(L)\), and is finitely generated. For the
+latter point use the map to the algebraic quotient by \(\mathbf W\). Its restriction to
+\(N\) has kernel \(P\) and discrete image. Indeed near the identity in the image Lie group
+choose bounded local lifts. Any sequence projecting to the identity in the limit is
+therefore a sequence of bounded lifts times elements of \(W\). Right multiplication by
+suitable elements of \(P\) puts it in a fixed compact set, where discreteness of \(N\) makes
+only finitely many values possible. Local lifts exist since the algebraic quotient map is a
+submersion at the identity. We use only a neighborhood of the identity in the real image.
+The compact-set reduction uses \(W=C_W P\) with \(C_W\) compact.
+
+The Zariski closure of this abelian image is abelian, with finitely many real components. A
+discrete subgroup in its identity component, a vector group times a compact torus, projects
+discretely with finite kernel to the vector group. Indeed the vector projection is proper
+and its discrete image is free abelian of finite rank. Reinstating the finite kernel and
+then the finite component quotient preserves finite generation.
+
+\subsection{Two cohomological dimension calculations}
+
+Let \(k=\operatorname{rank}_{\mathbb Z} F\), \(h=u+k\). The nilmanifold \(P\backslash W\) is
+an oriented compact classifying space of dimension \(u\), and \(F\) acts trivially on its
+top cohomology by the orientation observation. The conjugation maps on \(W\) descend to maps
+of \(P\backslash W\) inducing the required automorphisms of \(P\), with inner actions
+trivial on cohomology. A finitely generated abelian group of rank \(k\) has real
+cohomological dimension \(k\) and top cohomology \(\RR\), by averaging over its finite
+torsion subgroup. The Lyndon--Hochschild--Serre spectral sequence for \(P\to N\to F\) gives
+\[
+            \cdim\,N=h,\qquad O:=H^h(N;\RR)\simeq\RR.
+\]
+Indeed \(h\) bounds the degree with arbitrary coefficients and the corner \((k,u)\) survives
+with trivial ones. For any real \(\Pi\)-module \(V\) inflated to \(\Gamma\),
+\[
+                       H^h(N;V)=O\otimes V
+\]
+naturally as \(\Pi\)-modules. Indeed \(N\) acts trivially on \(V\), so the universal
+coefficient identification is with \(\operatorname{Hom}_{\RR}(H_h(N;\RR),V)\). The homology
+group is one-dimensional since its dual is \(O\). Choose \(V_0\) with
+\(H^\ell(\Pi;V_0)\ne0\), and use \(V=O^*\otimes V_0\). Conjugation acts through \(\Pi\) on
+\(O\), and \(O\otimes O^*\) is the trivial line. The nonzero corner \((\ell,h)\) now
+survives in the spectral sequence for \(N\to\Gamma\to\Pi\), while all total degrees above
+\(\ell+h\) vanish for arbitrary modules. Thus
+\begin{equation}
+                         d=\ell+u+k.\label{eq:dimension}
+\end{equation}
+The twist avoids assuming that the quotient preserves a chosen generator of \(O\).
+
+\section{The rank of the translations}\label{sec:translations}
+
+We compare \eqref{eq:dimension} with the number of independent one-forms that the
+period in \eqref{eq:survival} can use along \(N\). The terms on the semisimple factor
+can account for at most \(\ell\) degrees.
+
+By the almost direct product of the derived group with the connected center, the symmetric
+space of \(L\) splits as \(Y\times\RR^a\). Its action is by the adjoint quotient on \(Y\)
+and by translations \(z\) on the second factor.
+
+Choose a smooth \(L\)-equivariant map of this space to \(X\) by choosing a point of \(X\)
+fixed by a maximal compact \(K_L\) of \(L\), using the Cartan fixed point theorem. Its
+stabilizer in \(L\) is compact and contains \(K_L\), hence equals \(K_L\). This orbit map is
+a closed embedding by properness of the \(L\)-action on \(X\). The pullback of
+\eqref{eq:omega} is closed and translation invariant, hence has an expansion
+\begin{equation}
+                 \sum_{I\subset\{1,\ldots,a\}}
+                         \alpha_I\wedge dt_I,\label{eq:expansion}
+\end{equation}
+where \(dt_I\) denotes the wedge of the indicated coordinate differentials in increasing
+order. Each \(\alpha_I\) is a closed form on \(Y\) invariant under \(\Pi\), of degree
+\(d-|I|\), with negative degrees omitted. Indeed the coefficients are independent of all
+\(t_i\), so closedness holds separately. Composition with any \(\rho_0\)-equivariant map
+\(G/K\to Y\times\RR^a\) computes \eqref{eq:survival} by the homotopy argument of \sect{period}.
+
+The forms on \(Y\) descend to the classifying space \(\Pi\backslash Y\). Pullback to \(B\)
+therefore expresses \(\Omega_{\rho_0}\) as a sum of cup products of inflations from \(\Pi\)
+with the degree-one characters \(z_i\rho_0\).
+
+To see the characters directly, the Euclidean coordinate functions of an equivariant map
+change under \(\gamma\) by \(z_i\rho_0(\gamma)\), so the differentials have precisely these
+periods.
+
+Put \(e=\dim_{\RR}\operatorname{span}\,z\rho_0(N)\). Use coordinates with the last \(a-e\)
+functionals vanishing on this span. All those characters factor through \(\Pi\). In a
+nonzero product from \eqref{eq:expansion} at most \(e\) factors need come from outside
+\(\Pi\). By \eqref{eq:survival} some summand is nonzero. If it uses \(m\le e\) such factors,
+the product of the other factors is inflated from degree \(d-m\) on \(\Pi\) and must be
+nonzero. Hence \(d-e\le d-m\le\ell\). On the other hand \(z\rho_0|_N\) factors through
+\(F\), giving \(e\le k\). With \eqref{eq:dimension} this says
+\begin{equation}
+                        0\ \ge\ d-e-\ell=u+(k-e)\ \ge\ 0.\label{eq:equality}
+\end{equation}
+Consequently \(P=1\), and the torsion-free group \(N=F\) is free abelian of rank \(k=e\).
+The images of a basis are linearly independent over \(\RR\), giving a lattice in their span.
+The kernel of \(\rho_0\) lies in \(N\), where even the translation character is injective.
+Thus \(\rho_0\) is faithful, \(N\) is central in \(\Gamma\) since \(\rho_0(N)\subset Z(L)\),
+and \(\rho_0(\Gamma)\) is discrete. For the last assertion, a sequence converging to the
+identity projects eventually to the identity of \(\Pi\), and then its remaining translations
+are eventually zero.
+
+In fact \(\Gamma\) virtually splits as \(N\times\Pi'\) for some finite-index \(\Pi'<\Pi\).
+Project \(z\rho_0\) onto the span of the lattice and use a lattice basis. This gives a
+homomorphism to \(\RR^e\) equal to the identity on \(N\simeq\mathbb Z^e\). The map factors
+through the free part of the abelianization since the target has no torsion. It admits a
+rational replacement with the same restriction. Indeed one is extending a linearly
+independent integral family in the free part of the finitely generated abelianization to a
+rational basis. The rational map has bounded denominators on the finitely many generators,
+so the inverse image of \(\mathbb Z^e\) has finite index. There the map retracts onto \(N\),
+and the kernel projects isomorphically to \(\Pi'\).
+
+\section{Sharpness and transfer of properness}\label{sec:transfer}
+
+We now have the faithfulness and discreteness needed in the
+formulation of Kassel and Tholozan \cite[Lemma~8.4]{KT}. We include the
+transfer argument, deriving the sharpness estimate by their geometric
+descent \cite[Theorem~1.5 and \S3]{KT}.
+
+\subsection{Cartan distance}
+Take a connected Cartan-stable stabilizer and compatible maximal
+abelian subspaces \(\mathfrak a_H\subset\mathfrak a\) in the noncompact
+parts. Write \(\mu_G\) for the Cartan projection and set
+\[
+             \Delta(g)=\dist(\mu_G(g),W_G\mathfrak a_H),
+\]
+where \(W_G\) is the restricted Weyl group and distance uses an invariant Euclidean norm. By
+the Cartan decomposition of \(H\), its image is the folding of \(\mathfrak a_H\) into the
+closed chamber. Folding does not increase distance to any point there. Hence \(\Delta\) is
+distance to \(\mu_G(H)\), invariant under inversion. We will use the projection bound
+\[
+ \|\mu_G(agb)-\mu_G(g)\|\le \|\mu_G(a)\|+\|\mu_G(b)\| .
+\]
+Use the metric of \(X\) coming from a Cartan-compatible invariant form. For two chamber
+points the distance of their \(K\)-orbits equals their Euclidean distance. To see this, the
+logarithm at \(o=K\) is distance nonincreasing, so it suffices to minimize Euclidean
+distance in \(\mathfrak p\). For regular first point \(X_1\) the maximum of \(\langle
+X_1,\Ad(k)X_2\rangle\) occurs at a commuting pair by differentiation in \(\mathfrak k\) and
+invariance of the form. The second vector then belongs to \(\mathfrak a\) by regularity,
+hence is in the Weyl orbit of \(X_2\). Reflection across a separating wall can only decrease
+distance to a point of the chamber. Continuity treats walls, and the flat realizes equality.
+Right multiplication therefore costs at most \(d_X(o,bo)\). Inversion acts on the chamber by
+the isometry \(-w_0\), with \(w_0\) the longest Weyl element, giving the left bound as well.
+
+We give the Benoist--Kobayashi criterion \cite{BenProp,Kob}
+in the form we will use.
+
+\begin{lemma}[Properness]\label{lem:proper}
+A closed subgroup \(B_0<G\) acts properly on \(G/H\) precisely when
+each sublevel of \(\Delta|_{B_0}\) is compact. For a discrete subgroup
+this means that every such sublevel is finite.
+\end{lemma}
+
+\begin{proof}
+Compact sets in \(G/H\) admit compact sets of representatives by local
+sections on finitely many relatively compact patches. Each transporter
+in \(B_0\) is closed and contained in some \(C_1HC_2\) with \(C_i\)
+compact. On that set \(\Delta\) is bounded by the projection bound.
+Thus compact sublevels give properness.
+
+Conversely, move a nearest Weyl translate back to \(\mathfrak a_H\)
+to write
+\begin{equation}
+             g=k_1\exp(A+B)k_2,\quad
+    A\in\mathfrak a_H,\quad B\in\mathfrak a,\quad
+             \|B\|=\Delta(g),\label{eq:cartan}
+\end{equation}
+where \(A+B\) is a Weyl translate of \(\mu_G(g)\).
+Bounded \(B\) puts \(g\) in a fixed \(C_1HC_2\) with both \(C_i\)
+compact. Every element of that set moves some point of \(C_2^{-1}H/H\)
+into \(C_1H/H\). Thus each closed sublevel in \(B_0\) lies in a compact
+transporter if the action is proper.
+\end{proof}
+
+\subsection{Descent and comparison with the Jordan projection}
+
+Take \(G=\Gamma C H\) with \(C\) compact, and \(R\ge0\) bounding the projection change from
+right multiplication by \(C^{-1}\). For \(g\in\Gamma\) of \(\Delta(g)>2R+1\), write \(g\)
+as in \eqref{eq:cartan}, set
+\(t=(R+1)/\Delta(g)\) and choose \(k_1\exp(tB)=\alpha c h_0\) with \(\alpha\in\Gamma,c\in
+C,h_0\in H\). Then
+\[
+\begin{aligned} \alpha&=k_1\exp(tB)h_0^{-1}c^{-1},\\
+g^{-1}\alpha&=k_2^{-1}\exp(-(1-t)B)\exp(-A)h_0^{-1}c^{-1}. \end{aligned}
+\]
+Discard the outer compact rotations, which leave the Cartan projection unchanged. In the two
+products the remaining \(H\)-terms are \(h_0^{-1}\) and \(\exp(-A)h_0^{-1}\). The left
+perturbations cost at most \(t\|B\|\) and \((1-t)\|B\|\), respectively, and the right ones
+at most \(R\). Consequently
+\[
+           \Delta(\alpha)\le2R+1,\qquad
+           \Delta(\alpha^{-1}g)\le\Delta(g)-1.
+\]
+Iteration generates \(\Gamma\) by the finite symmetric sublevel of radius \(2R+1\), with
+word length at most \(\Delta(g)+1\). The Cartan norm is at most this word length times the
+maximum generator norm, by the Cartan projection bound. Taking \(c_*\) to be the reciprocal
+of the larger of one and that maximum gives
+\[
+                  \Delta(g)\ge c_*\|\mu_G(g)\|-1.
+\]
+This estimate, called sharpness, has so far used only properness and cocompactness. We will
+also use it for vector centers. Taking powers and dividing by the exponent gives
+\[
+ \dist(\lambda_G(g),W_G\mathfrak a_H)\ \ge\ c_*\|\lambda_G(g)\|,\qquad
+ \lambda_G(g)=\lim_{j\to\infty}j^{-1}\mu_G(g^j).
+\]
+Here we use the Cartan limit formula for the Jordan projection \cite[\S2.4]{GGKW} and
+positive homogeneity of distance to a cone. Semisimplification preserves \(\lambda_G\)
+\cite[Lemma~2.40]{GGKW}. By Benoist's finite comparison theorem \cite[Theorem~4.12]{GGKW}
+for \(\rho_0\), semisimple since its Zariski closure is \(\mathbf L^\circ\), there exist a
+finite \(F_0\subset\Gamma\) and a constant \(D_0\) such that for each \(\gamma\) some \(s\in
+F_0\) satisfies
+\[
+       \|\mu_G(\rho_0(\gamma))-\lambda_G(\rho_0(\gamma s))\|
+                         \le D_0.
+\]
+Apply the homogeneous inequality to \(\gamma s\) before projection. Both distance to a
+closed set and the norm are 1-Lipschitz. Therefore \(\Delta(g')\ge
+c_*\|\mu_G(g')\|-(1+c_*)D_0\) on the projected group. Since the Cartan projection is proper
+and that group is discrete by \eqref{eq:equality}, the action is proper. \lemref{top} now
+gives cocompactness, first for the finite-index subgroup, then for the original group and
+stabilizer by the finite-cover and coset arguments. This proves \thm{levi} in the algebraic
+setting.
+
+\subsection{Simultaneous actions and disconnected ambient groups}\label{sec:family}
+
+For a finite family \(G/H_i\), \eqref{eq:equality} from one compact form and the transfer
+argument for each member give the same Levi projection for all. Conjugating a stabilizer
+changes the homogeneous space by a \(G\)-equivariant right translation. Conjugating the
+acting group alone transports its action by left translation.
+
+For a Lie group with finitely many components and identity component of the above type,
+intersect \(\Gamma\) with \(G^\circ\) and choose representatives \(g_i\) for
+\(G^\circ\backslash G/H\). Its action on each component is the action on
+\(G^\circ/(G^\circ\cap g_i H g_i^{-1})\). The components are closed and open, and properness
+and cocompactness hold on each. Apply the family statement provided these induced
+stabilizers satisfy the stated hypotheses. This gives a projection of \emph{one finite-index
+subgroup}. We make no Levi-projection assertion about elements in an unspecified
+disconnected ambient extension. A connected witness for all components works on their finite
+union.
+
+\section{Closed self-adjoint matrix groups}\label{sec:realizations}
+
+There is no rationality requirement on the split center in a self-adjoint matrix
+realization. More precisely, suppose \(G\) is a closed connected subgroup of
+\(\mathrm{GL}_N(\RR)\) stable under inverse transpose, with Cartan involution \(g\mapsto
+(g^t)^{-1}\). Take the stabilizers as above for this involution. Write \(\widehat G\) for
+the real identity component of its matrix Zariski closure. Then
+\[
+                   \widehat G=G\times A_\mathrm{ex}
+\]
+as Lie groups, with \(A_\mathrm{ex}\) a central split vector group stable under the
+involution. Here the split vector group consists of commuting positive definite symmetric
+matrices whose logarithms form a real vector space.
+
+Indeed the connected derived group is semisimple and its algebraic closure has the same Lie
+algebra, by the classical algebraicity of linear semisimple Lie algebras. The center Lie
+algebra is invariant under transpose, so its symmetric and skew summands commute. The
+connected center is a commuting product of a compact torus and exponentials of symmetric
+matrices. A closed compact torus has the same dimension in its real Zariski closure, as
+follows by diagonalizing over \(\mathbb C\) and using its integer characters.
+
+Simultaneously diagonalize the symmetric part over \(\RR\). Its algebraic closure is a split
+torus up to components, so the only additional Lie directions are symmetric central ones.
+These statements about the product follow by multiplying the commuting algebraic subgroups,
+whose product is algebraic. Their product contains the connected group by the
+derived-plus-center Lie algebra decomposition, and is contained in its algebraic closure.
+The extra directions are central, and none lies in the semisimple derived Lie algebra.
+
+Choose a linear complement to the original symmetric center in the enlarged one and
+exponentiate it. If an element of this complement belongs to \(G\), uniqueness of polar
+decomposition in the self-adjoint group places its symmetric logarithm in \(\mathfrak g\).
+It centralizes \(\mathfrak g\), hence is zero by the choice of complement. The product is
+the whole connected group by the Lie algebra equality.
+
+Apply the algebraic case of \thm{levi} to \(\widehat G/(H\times A_\mathrm{ex})=G/H\). The
+unipotent radical of the matrix closure of \(\Gamma\) lies in the derived group of
+\(\widehat G\), since an algebraic torus has no unipotents. Thus \(\pi(\Gamma)\subset G\),
+and the conclusion is unchanged. Indeed \([\widehat G,\widehat G]=[G,G]\) and
+\(\gamma\pi(\gamma)^{-1}\in U\). The same enlargement works for the family in
+\sect{products}, with the original matrix Zariski closure of \(\Gamma\) and the same Levi.
+
+A closed connected Cartan-stable witness upstairs projects to a closed connected
+Cartan-stable witness in \(G\). In fact the extra factor acts trivially, so properness
+implies that the projection of the witness is proper as a map of groups. Elements projecting
+into a compact set move a fixed basepoint into a compact set, making their preimage compact.
+The projection commutes with the involutions and has compact kernel on the witness (in fact
+trivial in a vector group). The image is closed by properness, its transporters are images
+of compact transporters and its orbits are unchanged. This extension concerns the specified
+self-adjoint realizations, without imposing any algebraicity condition on the stabilizers.
+
+This completes the proof of \thm{levi}.\qed
+
+\section{Compact double coverings and transitivity}\label{sec:cover}
+
+Mehdi and Olbrich \cite[Proposition~2.4]{MO}
+(\arxiv{2607.25528v1}, 28 July 2026) prove transitivity for proper
+cocompact actions of reductively embedded subgroups when \(G\) is
+connected noncompact semisimple with finite center and no compact
+factors. Their proposition already answers Boche\'nski--Tralle
+Question~1 \cite[Definition~1 and Question~1]{BT} in the standard-form
+setting. In the simple noncompact linear case it gives
+\(\mathfrak g=\mathfrak l+\mathfrak h\) by differentiating the orbit
+map. For the earlier results under regularity and absolute simplicity
+hypotheses see \cite[Theorems~2 and 3]{BT2}.
+
+If one starts with a uniform lattice \(\Delta<L\) acting properly and
+cocompactly, write \(L=\Delta C_L\) with \(C_L\) compact. Thickening
+the source of a compact transporter by \(C_L\) leaves only finitely
+many possible \(\Delta\)-terms. The closed \(L\)-transporter is
+therefore compact, and cocompactness is immediate. For the Levi in
+\thm{levi} we have no such lattice assumption. Even \(G=L H\) allows
+noncompact stabilizers, as \(G=L=S\times S\) and
+\(H=\operatorname{Diag}(S)\) show for noncompact simple \(S\).
+
+We give a self-contained extension of the transitivity conclusion to
+this weaker hypothesis. The construction of the alternating form from
+a missing compact direction, the quotient by its radical, the transverse
+Lagrangians and the polar complex structure are due to Mehdi and
+Olbrich \cite[(2.1)--(2.7)]{MO}. Here a metric argument gives spanning
+without properness. We replace the winding argument by a differential
+inequality in one Lagrangian chart and prove closedness directly.
+For the classical theory of reductive group decompositions see
+Onishchik \cite{Oni}.
+
+\begin{samepage}
+\begin{proposition}[Compact double covering]\label{prop:cover}
+Let \(G\) be connected real linear reductive with Cartan decomposition \(\mathfrak
+g=\mathfrak k\oplus\mathfrak p\), and \(L,H\) closed connected subgroups stable under this
+Cartan involution. Let \(J\) be the connected compact normal subgroup with Lie algebra the
+kernel in \(\mathfrak k\) of the action on \(\mathfrak p\). If
+\[
+                       G=L C H\quad(C\text{ compact}),
+\]
+then \(G=(LJ)H\) and \(\mathfrak g=(\mathfrak l+\mathfrak j)+\mathfrak h\). In particular
+the action of \(LJ\) is transitive. It is proper exactly when \((LJ)\cap H\) is compact.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+The conclusion also holds for the original pair when the two groups have been put in this
+position by independent conjugations. Indeed under \(L\mapsto xLx^{-1}\), \(H\mapsto
+yHy^{-1}\) replace \(C\) by \(xCy^{-1}\). Transitivity for the new pair gives
+\(G=(LJ)x^{-1}yH\) by normality of \(J\). Since this contains \(1\), \(x^{-1}y\in(LJ)H\).
+Transitivity for the original pair follows, and the orbit differential gives the algebra
+sum.
+
+Write \(K\) for the corresponding maximal compact and \(X=G/K,\ o=K\). Then \(J\) is the
+identity component of the kernel of the action on \(X\). The kernel is closed and normal,
+contained in \(K\), hence compact. Indeed a member of \(K\) with trivial derivative acts
+trivially by the exponential coordinates at \(o\). Adjoining \(J\) gives a closed connected
+reductive subgroup and changes neither properness nor cocompactness. For properness this
+follows by thickening each compact test set by \(J\). Denote the enlarged group again by
+\(L\).
+
+Use an invariant nondegenerate symmetric form \(B\) on \(\mathfrak g\), negative on
+\(\mathfrak k\), positive on \(\mathfrak p\), with the two spaces orthogonal. Write
+\(P_L=\mathfrak l\cap\mathfrak p\), \(\mathfrak k_L=\mathfrak l\cap\mathfrak k\), and
+similarly for \(H\).
+
+\paragraph{Noncompact directions.}
+For every \(k_0\in K\),
+\begin{equation}
+                         P_L+\Ad(k_0)P_H=\mathfrak p.\label{eq:spanning}
+\end{equation}
+Otherwise take a unit common normal \(Y\) and let \(t>0\). In \(X\) the segment from \(o\)
+to \(\exp(tY)o\) meets \(Lo\) and \(\exp(tY)k_0Ho\) perpendicularly. At the far endpoint
+translation back by \(\exp(-tY)\) takes its velocity to \(Y\) and the second tangent space
+to \(\Ad(k_0)P_H\). The orbits in question are closed totally geodesic convex submanifolds.
+For instance \(Lo=\exp(P_L)o\) by polar decomposition, closed in exponential coordinates.
+The geodesic from \(o\) to any of its points stays in the orbit, and translation by \(L\)
+gives this for any two points. The same holds for the translated \(H\)-orbit. Consequently
+the distance between the two submanifolds is \(t\).
+
+For any two proposed endpoints in the submanifolds, move from the displayed endpoints to
+those two by geodesics. The derivative of distance at the start vanishes by first variation,
+and distance is convex. Thus the initial distance is minimal. But writing \(\exp(tY)k_0=l c
+h\) bounds the distance by \(\max_{c\in C}d_X(o,co)\) using the points \(lo\) and
+\(\exp(tY)k_0 h^{-1}o=lco\), a contradiction as \(t\to\infty\).
+
+\paragraph{Compact directions.}
+Suppose \(W\in\mathfrak k\) is orthogonal to \(\mathfrak k_L+\mathfrak k_H\). On the
+Euclidean space \((\mathfrak p,B)\) set
+\[
+        D=\operatorname{ad}(W)|_{\mathfrak p},\qquad
+        \omega(x,y)=B(Dx,y)=B(W,[x,y]).
+\]
+The operator \(D\) is skew. Both \(P_L\) and \(P_H\) are isotropic for \(\omega\) by closure
+under brackets. On \(V=(\ker D)^\perp\), the form is symplectic. Orthogonally project
+\(P_L,P_H\) to \(V\), calling the images \(A,T\). The kernel of \(D\) is the radical of
+\(\omega\), so projection preserves the pairings. Both images are isotropic and span by
+\eqref{eq:spanning}, even if the original subspaces meet nontrivially. Each therefore has
+exactly half the dimension of \(V\), and they are complementary Lagrangians. Since
+\eqref{eq:spanning} holds for \(k_0=\exp(tW)\) and projection commutes with \(\exp(tD)\),
+the same is true of
+\begin{equation}
+                              A,\quad T(t)=\exp(tD)T
+                 \qquad\text{for every real }t.\label{eq:lagrangian}
+\end{equation}
+
+If \(V\ne0\), put \(S=\sqrt{-D^2}\), \(I=DS^{-1}\) on \(V\) and \(g(x,y)=B(Sx,y)\). Then
+\(I^2=-1\), \(I\) is \(g\)-orthogonal and \(g(Ix,y)=\omega(x,y)\). Thus \(IA\) is the
+\(g\)-orthogonal complement of \(A\). For a fixed \(g\)-unit \(v\in IA\), by
+\eqref{eq:lagrangian} there is a unique smooth lift \(x(t)=v+y(t)\in T(t)\) with \(y(t)\in
+A\). Indeed projection along \(A\) restricts to an isomorphism \(T(t)\to IA\) at every
+\(t\), with smooth inverse in moving frames. The vector \(x'-Dx\) belongs to \(T(t)\), as is
+seen by differentiating \(\exp(-tD)x(t)\). For \(f(t)=\omega(v,y(t))\), we get
+\begin{equation}
+ \begin{aligned}
+        f' &=\omega(x,x')=\omega(x,Dx)=B(Dx,Dx)\\
+           &\ge c\,g(x,x)=c(1+g(y,y))\ge c(1+f^2),
+ \end{aligned}\label{eq:derivative}
+\end{equation}
+where \(c=\lambda_{\min}(S)>0\). We used \(B(Dx,Dx)=B(S^2x,x)\) and \(S^2\ge cS\). The first
+equality uses \(\omega(y,y')=0\), and the last inequality is Cauchy--Schwarz for
+\(g(Iv,y)\). Hence \((\arctan f)'\ge c\), impossible even on a closed interval of length
+\(\pi/c\). Thus \(D=0\). Now \(W\in\mathfrak j\subset\mathfrak k_L\) and its orthogonality
+gives \(W=0\). This proves \(\mathfrak k_L+\mathfrak k_H=\mathfrak k\). Together with
+\eqref{eq:spanning} it yields \(\mathfrak l+\mathfrak h=\mathfrak g\).
+
+\paragraph{From the algebra to the group.}
+The product \(LH\) is open by the submersion theorem at \(1\) and by left and right
+translation. Here is a direct closedness proof to avoid any assumption of properness. If
+\(l_i h_i\) converges, \(l_i^{-1}o\) and \(h_i o\) stay at bounded distance from one
+another. Project \(l_i^{-1}o\) to the closed convex submanifold \((L\cap H)o=\exp(P_L\cap
+P_H)o\). The displayed orbit equality follows from uniqueness of the polar factors in both
+subgroups. By translating both points by \(s_i\in L\cap H\), move this foot to \(o\). Their
+logarithms at \(o\) now satisfy
+\[
+             X_i\in P_L\cap(P_L\cap P_H)^\perp,\qquad
+             Y_i\in P_H,\qquad \|X_i-Y_i\|\le C'.
+\]
+The last bound follows from nonpositive curvature, since the logarithm at \(o\) is distance
+nonincreasing. The two indicated linear spaces have zero intersection, so the difference map
+on their direct product is injective and bounded below on its unit sphere. Both sequences
+are bounded. Thus \(l_i s_i^{-1}\) and \(s_i h_i\) stay in compact sets, giving a
+factorization of the limit. The open and closed product equals \(G\). For a transitive Lie
+group action the orbit is the quotient by the stabilizer, and properness is equivalent to
+compactness of that stabilizer.
+\end{proof}
+
+The compact kernel cannot simply be suppressed. For compact \(G\)
+and \(L=H=1\), the covering hypothesis holds and \(J=G\).
+
+\subsection{A test for a common subgroup}\label{sec:test}
+
+Work first in the algebraic setting of \thm{levi}. Conjugate the connected real Levi \(L\)
+into Cartan-stable position by Mostow's theorem \cite{Mostow}. For self-adjoint \(G\)
+perform this step in the enlargement of \sect{realizations}. For finitely many \(H_i\) we
+can independently put each stabilizer in position for the \emph{same} Cartan involution
+without changing the \(G\)-space up to equivariant isomorphism. This follows from conjugacy
+of Cartan involutions in the semisimple part, with the usual compact and split parts on the
+algebraic center. Equivalently, assume the \(H_i\) have Cartan-stable conjugates for this
+involution. Use identity components throughout. When a projected group is conjugated into
+position its action remains equivariantly conjugate by left multiplication. Conjugating
+\(H_i\) instead changes the identification of the homogeneous space by right multiplication.
+
+There is a common reductive witness precisely when there is a single Cartan-stable
+subalgebra \(\mathfrak b\) integrating to a closed connected subgroup, containing
+\(\mathfrak j\), with the following two tests for \emph{every} \(i\).
+\begin{equation}
+ \begin{split}
+    (\mathfrak b\cap\mathfrak p)\ \oplus\ P_{H_i}&=\mathfrak p,\\
+    (\mathfrak b\cap\mathfrak k)+\mathfrak k_{H_i}&=\mathfrak k .
+ \end{split}\label{eq:test}
+\end{equation}
+Here the first sum need not be orthogonal. For necessity first enlarge a witness by \(J\)
+and put it in Cartan-stable position. \propref{cover} gives the sums, and compactness of the
+stabilizers makes the first sum direct.
+
+For sufficiency the sums and closedness proof give transitivity. Polar decomposition for
+both subgroups shows the intersection is contained in \(K\) since the noncompact logarithm
+would lie in both summands. This proves properness. In the semisimple ambient case without
+compact factors even the added ideal is zero. For stabilizers with finitely many components
+these tests use the connected covers. For finite-component ambient groups use the family of
+\sect{family}. Restriction to finite index preserves properness and cocompactness.
+Conversely a connected witness for the family acts on their finite union.
+
+A discrete compact form already supplies a common \(\mathfrak b\) satisfying the two
+\emph{sums}, with a possible intersection in the first one. Indeed take \(L\) from
+\thm{levi} after finite index. Then \(G=LC_iH_i\) for compact \(C_i\), simultaneously. Apply
+\propref{cover} to \(L\) and each \(H_i\). In the absence of compact normal factors this
+reduces all the spaces equivariantly for \(L\) to
+\[
+                L/(L\cap H_i)
+\]
+with \emph{one} discrete subgroup Zariski dense in the algebraic group of \(L\) acting
+properly and cocompactly. Zariski density in the Levi follows from that of the original
+group and algebraic surjectivity of the Levi map. A Cartan-stable proper cocompact reductive
+subgroup for this family in \(L\) would work in \(G\).
+
+If \(J\ne1\), the corresponding reduction uses \(LJ\). Its noncompact adjoint factors still
+come from \(L\), since \(J\) is compact normal. The tangent of the stabilizer in \(LJ\) is
+the intersection by the closed subgroup theorem. In both cases polar decomposition retracts
+\((LJ)\cap H_i\) onto its compact Lie subgroup \(K\cap (LJ)\cap H_i\), so the intersection
+has finitely many components. The dimensions of the defects in \eqref{eq:test} for this
+choice are all the same, namely \(\dim P_L-d\), by the first sum, \(P_{LJ}=P_L\), and the
+equality \(d=\cdim\,\Gamma\) from \lemref{top} for the same torsion-free group. If one of
+these defects vanishes, all vanish and the common witness is obtained.
+
+\section{Zariski density and the quaternionic exception}\label{sec:density}
+
+We prove \thm{density}. The target is a necessary condition on every
+compact form in signature \((p,r)\), \(p>r\ge3\), \(r\ne4\).
+The non-existence of standard forms in this range is already part of
+the classification \cite{KY,Tojo}. We include the argument for that
+consequence to exhibit where the compact-covering extension enters.
+
+We work on unit negative vectors as in \sect{planes}. The real sphere bundle first restricts
+the dimensions in which a transitive Levi smaller than the ambient group could occur. On the
+compact dual we use the classical sphere theorem of Montgomery--Samelson and Borel. In its
+unitary and quaternionic cases we construct a complex sphere bundle and calculate a rational
+Pontryagin class. Kassel, Morita and Tholozan \cite[Remark~7.5]{KMT} describe the
+related Pontryagin obstruction for complex and quaternionic spaces.
+We derive the required real and complex restrictions directly.
+
+\subsection{A real sphere bundle}\label{sec:realbundle}
+
+By \sect{planes}, \(\Lambda\) is homeomorphic to \(S^{p-1}\) by every evaluation at a unit
+vector. This part uses no Zariski density. Over \(\mathbb{RP}^{r-1}\), let \(\xi\) be the
+tautological line bundle. The unit sphere bundle of \(\operatorname{Hom}_{\RR}(\xi,\RR^p)\)
+is a product over the base, by sending \((\ell,L)\) to \(A_L|_\ell\). This continuous map is
+bijective between compact Hausdorff spaces by evaluation. Identify \(\Lambda\) with
+\(S^{p-1}\) by a fixed evaluation. On each line in \(\xi\), restriction is isometric, and
+evaluating at either unit generator determines the restricted map. The inverse family is
+continuous by compactness.
+
+Radial extension, sending each center to zero, gives a homeomorphism of disk and sphere
+pairs over the base. This uses only the fiber norms and compactness of the sphere fibers at
+radius zero. It preserves the mod-two Thom class since it induces the generator on every
+fiber. On the trivial pair that class comes from \((D^p,S^{p-1})\) and all its positive
+Steenrod squares vanish by dimension. Naturality, \(\mathrm{Sq}^i U=w_i U\) for the Thom
+class \(U\), and the Thom isomorphism give \(w_i=0\) for \(i>0\). Finally
+\(\operatorname{Hom}_{\RR}(\xi,\RR^p)\simeq \xi^{\oplus p}\) by a metric. With
+\(t=w_1(\xi)\) this reads
+\[
+                   (1+t)^p=1\pmod {t^r}\quad\text{over }\mathbb F_2.
+\]
+Writing \(p=2^j n\) with \(n\) odd gives \((1+t^{2^j})^n\) by Frobenius. The first positive
+term before truncation is \(t^{2^j}\), hence \(2^j\ge r\). In particular \(4\mid p\), and
+\(8\mid p\) when \(r\ge5\).
+
+For \(r=4\) we recover the converse by Kulkarni's construction \cite[Theorem~6.1]{Kul}. When
+\(4\mid p\), the quaternionic group \(\mathrm{Sp}(p/4,1)\) is transitive on negative unit
+vectors by extension of an orthonormal quaternionic frame, with compact stabilizer
+\(\mathrm{Sp}(p/4)\). This closed group respects the usual Cartan involution and acts
+through \(\SO_0(p,4)\) by connectedness. Passage to lines enlarges the stabilizer by at most
+a factor of two. This gives the witness, and a torsion-free uniform lattice gives a compact
+quotient \cite{Lat}.
+
+\subsection{The compact dual of the transitive action}\label{sec:dual}
+
+Assume \(r\ne4\). By \thm{diagonal} we can omit \(p=r+1\). There are no compact ideals in
+\(\mathfrak{so}(p,r)\). Apply \thm{levi} and \propref{cover}, taking the projected
+compact-form group and its connected algebraic Levi in Cartan-stable position, and take
+\(H\) to stabilize the last negative unit vector. The stabilizer is \(\SO_0(p,r-1)\), with
+Cartan involution the restriction of inverse transpose. Conjugate the acting group, leaving
+the base vector fixed for the choice of stabilizer. The compact covering gives \(\mathfrak
+l+\mathfrak h=\mathfrak{so}(p,r)\). In fact the conclusion about the dual algebra only needs
+this sum.
+
+The compact dual inside \(\mathfrak{so}(p+r)\) is obtained by keeping the block diagonal
+part and sending a noncompact block to a skew one,
+\[
+     \begin{pmatrix}0&X\\X^t&0\end{pmatrix}
+        \longmapsto
+     \begin{pmatrix}0&X\\-X^t&0\end{pmatrix}.
+\]
+The compact block brackets are unchanged and the bracket of two noncompact blocks changes
+sign. As both subalgebras split into the two kinds of blocks, their images are subalgebras
+and their sum remains full. The last-coordinate stabilizer becomes \(\mathfrak{so}(p+r-1)\).
+Thus \(\mathfrak l^u+\mathfrak{so}(p+r-1)=\mathfrak{so}(p+r)\). The closure \(C\) of the
+compact-dual analytic subgroup is connected, compact and transitive on \(S^{p+r-1}\), since
+its orbit is open at that unit vector and closed. The matrix
+\(\sigma=\operatorname{diag}(1_p,-1_r)\) normalizes \(C\), since conjugation acts by the two
+signs on the two kinds of blocks. We take the closure because a compact Lie algebra can
+integrate to a nonclosed subgroup in a torus.
+
+Use the classical classification of effective connected compact groups transitive in an
+orthogonal sphere representation \cite{MS,Borel}. Put \(n=p+r\). It applies to the closed
+subgroup \(C\subset\SO(n)\) with its given faithful representation. Up to orthogonal
+conjugacy the list consists of the full special orthogonal group, the complex groups
+\(\mathrm{SU}(n/2),\mathrm{U}(n/2)\), the quaternionic groups \(\mathrm{Sp}(n/4)\) with
+optional commuting right \(\mathrm{U}(1)\) or \(\mathrm{Sp}(1)\), and the exceptional
+actions of \(G_2,\operatorname{Spin}(7),\operatorname{Spin}(9)\) in dimensions \(7,8,16\)
+respectively. Only integral subscripts are used. For the classification in the indefinite
+model compare B\u{a}di\c{t}oiu \cite[Theorem~3.1 and Table~1]{Bad}. Here none of the
+exceptional dimensions occurs. For \(r=3\) the sum is odd and \(p=4\) is excluded. For
+\(r\ge5\) we have \(8\mid p\) and \(p>r\), so \(n\ge13\). If \(n=16\), then \(8<p<16\),
+impossible.
+
+If \(C=\SO(n)\), then \(\mathfrak l^u=\mathfrak{so}(n)\). Indeed the analytic subgroup
+preserves its Lie algebra under the adjoint action, hence its closure does too. This gives a
+nonzero ideal in a simple Lie algebra. Undoing the block change gives \(L=G\), so \(\mathbf
+D^\circ\) already contains the connected ambient algebraic group. The same conclusion holds
+before conjugation and passage to finite index.
+
+\subsection{A complex structure on the fast planes}\label{sec:complex}
+
+In each remaining entry let \(\mathfrak s\) denote the distinguished simple ideal
+\(\mathfrak{su}(n/2)\) or \(\mathfrak{sp}(n/4)\) of \(\operatorname{Lie}(C)\). It is
+characteristic, since any other simple ideal has strictly smaller dimension in the range at
+hand. Its real commutant \(\mathcal D\) in the standard representation is \(\mathbb C\) or
+the right quaternions.
+
+For the unitary case, in complex dimension at least three the coordinate characters of the
+diagonal special unitary torus are distinct even up to sign, and none is self-conjugate. A
+real intertwiner therefore preserves each real coordinate plane and acts by a complex scalar
+there. Determinant-corrected coordinate interchanges make all scalars equal.
+
+In the quaternionic case changing the sign of one coordinate kills off-diagonal entries of a
+commuting matrix. Each diagonal entry commutes with all left unit scalars and so is right
+multiplication by its value at \(1\). Coordinate interchanges make all entries equal. These
+descriptions are up to orthogonal conjugacy, so a unit imaginary scalar in either commutant
+gives an orthogonal complex structure.
+
+Conjugation by \(\sigma\) preserves \(\mathcal D\) and is an involution. If it had a
+negative eigendirection there, the corresponding nonzero endomorphism would be invertible
+and interchange the two eigenspaces of \(\sigma\), contradicting \(p>r\). Thus \(\sigma\)
+commutes with all of \(\mathcal D\). The other summands of \(\operatorname{Lie}(C)\) lie in
+\(\mathcal D\). They are pointwise fixed by \(\sigma\)-conjugation, whereas the off-diagonal
+part of \(\mathfrak l^u\) is in its negative eigenspace. Since \(\mathfrak s\) is invariant,
+this off-diagonal part lies in \(\mathfrak s\). It commutes with \(\mathcal D\), and
+changing the lower sign back preserves commutation since \(\mathcal D\) is block diagonal.
+Hence \(P_L\) commutes with \(\mathcal D\).
+
+For \(g\in L\), the positive definite matrix \(gg^t\) is \(\exp(2X)\) for \(X\in P_L\), by
+polar decomposition. Therefore its spectral subspaces are invariant under any fixed
+orthogonal complex structure \(J_0\in\mathcal D\). For long elements of the \emph{projected}
+compact-form group the eigenvalues of \(gg^t\) greater than \(1\) have total multiplicity
+\(r\), since \(x_r>0\) by \sect{planes}. The sum of their eigenspaces is precisely the
+output fast plane. These planes are complex, as are their limits by closedness of the
+invariance condition. This argument also covers the right \(\mathrm{Sp}(1)\) factor, which
+need not commute with the chosen complex structure. This application of \sect{planes} is
+valid because \thm{levi} gives both action properties for the projected group. Write
+\(J_0=J_+\oplus J_-\). To distinguish a limiting plane from the group \(L\), denote it by
+\(F\). Invariance of its graph gives \(A_F J_-=J_+ A_F\). In particular both real dimensions
+are even, eliminating all odd \(r\), including \(r=3\).
+
+\subsection{The complex sphere bundle}\label{sec:pontryagin}
+
+The remaining case has even \(r\ge6\). Over \(\mathbb{CP}^{r/2-1}\) let \(\eta\) be the
+tautological complex line and \(E=\operatorname{Hom}_{\mathbb C}(\eta,\mathbb C^{p/2})\). As
+before restriction of the graphs is a homeomorphism over the base
+\[
+                  \mathbb{CP}^{r/2-1}\times S^{p-1}\simeq S(E).
+\]
+Indeed the image of a unit generator of a complex line determines a unit complex-linear map
+on it. The evaluation homeomorphism of \sect{planes} gives exactly one \(F\) for each such
+image. It gives the same \(F\) after changing generator because every \(A_F\) intertwines
+the complex structures. The restriction map is continuous with compact source. Thus the
+homeomorphism is over the identity of the base, which is essential for comparing classes.
+
+Write \(\tau:S(E)\to Z=\mathbb{CP}^{r/2-1}\), \(x=c_1(\eta^*)\). The stable tangent bundle
+satisfies \(TS(E)\oplus\mathbf1\simeq\tau^*(TZ\oplus E_{\RR})\), by splitting the tangent
+exact sequence of the sphere bundle and adjoining the radial direction to its vertical
+tangent.
+
+We have \(E=(\eta^*)^{\oplus p/2}\). For a complex line of first Chern class \(x\) the
+underlying real plane has \(p_1=x^2\), since its complexification has total Chern class
+\((1+x)(1-x)\). Whitney additivity of \(p_1\) gives \(p_1(E_{\RR})=(p/2)x^2\). By naturality
+of rational Pontryagin classes under homeomorphisms of closed smooth manifolds \cite{Nov}
+and stable triviality of the sphere tangent bundle, this gives
+\[
+  \tau^* p_1(TZ)=p_1(TS(E))
+           =\tau^*\big(p_1(TZ)+(p/2)x^2\big).
+\]
+This is impossible since \(H^*(Z;\mathbb Q)=\mathbb Q[x]/(x^{r/2})\) has \(x^2\ne0\) for
+\(r\ge6\) and \(\tau^*\) is injective by the section provided by the product description.
+When \(r=4\) this square vanishes, in agreement with the quaternionic construction. This
+eliminates all the proper alternatives when \(r\ne4\) and proves the density assertion.
+
+\paragraph{Standard witnesses.}
+If a standard witness existed for \(r\ne4\), a torsion-free uniform lattice in it \cite{Lat}
+would be Zariski dense in \(\mathbf{SO}(p,r)\) by the theorem just proved. The stabilizer of
+the witness Lie algebra under the ambient adjoint action is algebraic and contains the
+lattice. That algebra is consequently an ideal. It is nonzero since the connected witness
+acts cocompactly on a noncompact space, and hence full by simplicity. The whole group has a
+noncompact point stabilizer, contradicting properness.\qed
+
+\section{A common standard witness in real rank one}\label{sec:products}
+
+We prove \thm{common} using the reduction in \sect{test}. The number of factors, their
+dimensions, compact factors and the dimension of the split center are unrestricted. In
+particular this applies if every noncompact simple factor of the ambient group has real rank
+one. The point about several stabilizers is substantive. Even on a product of two isomorphic
+factors, deleting the first or deleting the second can be required by different stabilizers,
+while their diagonal can work for both.
+
+For example, let \(G=S_0\times S_0\) with \(S_0=\mathrm{PSL}_2(\RR)\),
+and take the two coordinate factors as stabilizers. Either coordinate
+group acts trivially on one quotient, while the diagonal acts simply
+transitively on both. We must allow such a diagonal in a construction
+that starts from a separate choice of coordinates for each stabilizer.
+
+The construction applies up to finite central isogeny. We can pass to
+the adjoint quotient of the simple factors and discard compact factors
+by the compact-kernel argument below. We realize a vector center as the
+positive part of a split torus. The converse in the ambient rank-one
+case follows by taking the same uniform lattice in the witness for all
+members \cite{Lat}.
+
+There are three steps. Central translations can be removed using conjugates of a finite set
+of group elements. A separation argument chooses a subproduct on which the group projects to
+a uniform lattice. Finally the different subproducts can be reconciled by rigidity and a
+counting argument on the hyperbolic plane.
+
+\subsection{Removing compact and central directions}\label{sec:quotient}
+
+Use \thm{levi} and \propref{cover} and act on each space by the same transitive group
+\(LJ\). Its stabilizers \((LJ)\cap H_\alpha\) have Cartan-stable identity components and
+finitely many components by polar decomposition. Take the connected covers. In the
+self-adjoint case first use the enlargement of \sect{realizations} and at the end project
+the final witness. Quotient \(LJ\) by its maximal compact normal subgroup. This leaves
+\[
+           S\times A,\qquad
+           S=\prod_{i=1}^n S_i,\qquad A\simeq\RR^a,
+\]
+with the \(S_i\) connected noncompact \emph{adjoint} simple real-rank-one groups. The
+compact kernel contains the connected subgroups of all compact simple ideals and the maximal
+compact subgroup of the center, including the finite centers of the simple factors. The
+derived group and connected center commute with finite intersection. Consequently the
+quotient is the displayed direct product. In the algebraic setting the map of \(L\) to \(S\)
+is given by its adjoint action on the noncompact ideals, up to identifying the factors. The
+extra \(J\) contributes no noncompact ideal or vector character.
+
+Here is the compact-kernel argument in both directions. For a compact normal kernel \(K_c\),
+projection of groups is proper, by local sections. Projecting a closed stabilizer \(H\)
+gives the homogeneous projection with fiber \(K_c/(K_c\cap H)\), also proper by local
+triviality. The maximal compact normal subgroup is characteristic, so the involution
+descends. The image of a closed Cartan-stable stabilizer is closed and Cartan stable. A
+discrete subgroup has discrete image and finite kernel. The transporter test descends using
+full compact inverse images of the test sets and ascends using properness on groups. Compact
+coverage descends by projection and ascends using full inverse images. A connected
+Cartan-stable witness below lifts to the full preimage, with Lie algebra the Cartan-stable
+inverse image. This preimage has finitely many components since the base is connected and
+the kernel compact Lie. Its identity component still acts properly and cocompactly. These
+operations are common to the family.
+
+As the kernel on the torsion-free discrete group is finite, it is trivial. Keep the notation
+\(\Gamma\) for the projected group. Its projection \(\Pi<S\) is discrete and Zariski dense.
+Indeed \sect{kernel} gives discreteness in \(L/Z(L)\), and the remaining factors discarded
+from this group are compact. Projection from the connected algebraic Levi to the noncompact
+adjoint factors has Zariski-dense image by surjectivity on the connected real groups. The
+kernel \(N<A\) of \(\Gamma\to\Pi\) is a discrete subgroup of a vector group, hence a lattice
+in its real span \(E\). This last observation is made \emph{after} killing compact factors.
+Pass to finite index for torsion-free \(\Pi\). All projections and finite-index restrictions
+are taken once for the whole family.
+
+For a stabilizer \(H\), the action of \(E\) on \((S\times A)/H\) is proper, since \(N\) acts
+properly and \(E\) is a compact set times \(N\). In particular \(E\cap H=1\), since compact
+subgroups of vector groups are trivial, and the action of the central \(E\) is free
+everywhere. Divide by \(E\), using the \emph{same} \(E\) for every stabilizer. The new
+stabilizers \(H'\) are closed and Cartan stable. For closedness, the inverse image \(EH\) is
+closed because the \(E\)-orbit through the origin is closed. Equivalently, this follows in
+polar coordinates by projecting the noncompact tangent space along \(E\). On
+\[
+                     (S\times A')/H', \qquad A'=A/E,
+\]
+the acting group is the graph of a homomorphism \(z:\Pi\to A'\). It acts properly and
+cocompactly. For properness lift a compact test set to a compact set upstairs. An overlap
+downstairs gives an overlap of a translate upstairs after adjustment by \(E\). Absorb its
+bounded part into the compact test set and its lattice part into \(\Gamma\), leaving only
+finitely many possibilities modulo \(N\).
+
+Conversely a witness downstairs lifts through \(E\) since this normal group acts properly
+with quotient the indicated space. Explicitly, projected transporters of compact sets are
+relatively compact, and lifting this compact bound leaves only an \(E\)-transporter between
+compact sets. The orbit spaces for the lifted and the downstairs actions agree.
+
+The full preimage of a connected Cartan-stable witness here is connected and Cartan stable.
+Indeed a linear complement of \(E\) in \(A\) splits the central vector quotient compatibly
+with inversion. Thus this lift is the product of the witness with \(E\).
+
+Write \(H_0=(H'\cap S)^\circ\). The full intersection is connected here. The projection of
+\(H'\) onto the vector group \(A'\) is a vector subspace by connectedness and the kernel is
+connected by the homotopy sequence of the Lie group surjection onto this contractible
+subspace. Its differential is onto the subspace because a connected Lie group is generated
+by exponentials. We claim that \(\Pi\) acts properly on \(S/H_0\). When \(S=1\), the graph
+is trivial and the vector space \(A^{\prime}/H^{\prime}\) is compact, hence zero. The
+trivial witness at this stage lifts through \(E\) and the compact kernel as above. We may
+therefore assume \(S\ne1\) for \eqref{eq:multiplication}.
+
+\paragraph{Finite multiplication estimate.}
+Normalize the rank-one Cartan coordinates \(\mu_i\) as distances on the symmetric spaces,
+with curvature \(-1\) for a hyperbolic plane. Write \(\mu_S=(\mu_i)\). There exist a finite
+set \(F\subset\Pi\) and a constant \(C<\infty\) such that for any \(g,h\in S\), some \(f\in
+F\) satisfies
+\begin{equation}
+                  \|\mu_S(gfh)-\mu_S(g)-\mu_S(h)\|\le C.\label{eq:multiplication}
+\end{equation}
+This is a special case of the finite multiplication estimates in the theory of limit cones
+\cite{BenCone}. Here is a direct proof. In the adjoint representation of \(S_i\) with its
+Cartan inner product, \(\|\Ad(g_i)\|=\exp(c_i\mu_i(g_i))\) for some \(c_i>0\). Compact parts
+act orthogonally and the largest restricted root has that value on the positive ray in
+logarithmic coordinates.
+
+For any tuple of pairs of norm-one endomorphisms \(X_i,Y_i\) of the simple Lie algebras, the
+condition \(X_i\Ad(f_i)Y_i\ne0\) is a nonempty Zariski-open condition in \(S_i\), by
+irreducibility of the adjoint representation. More explicitly, the span of the orbit of any
+nonzero vector in the image of \(Y_i\) is the full module and cannot be contained in \(\ker
+X_i\). The conditions are polynomial nonvanishing in the adjoint matrices, and their product
+is a nonempty open set for the Zariski topology. It meets \(\Pi\) by density in the product.
+
+Compactness of the tuple space gives finitely many choices of \(f\) such that for each tuple
+one of these choices bounds all the product norms below by a uniform positive constant.
+Indeed take the maximum over a finite subcover of the minimum norm over the factors, a
+positive continuous function on a compact set. Use the normalized adjoints of \(g_i,h_i\)
+and take logarithms. The upper bound is immediate from finiteness. This proves
+\eqref{eq:multiplication}.
+
+If properness on \(S/H_0\) failed, a divergent sequence \(g_j\in\Pi\) would have
+\(\mu_S(g_j)\) within bounded distance of \(\mu_S(H_0)\) by \sect{transfer}. Set
+\(h=g_j^{-1}\) in \eqref{eq:multiplication}. In rank one \(\mu_i(g^{-1})=\mu_i(g)\), so
+\(g_j f_j g_j^{-1}\) has Cartan vector within bounded distance of \(2\mu_S(g_j)\). These
+conjugates diverge since \(\mu_S\) is proper. Their central characters are \(z(f_j)\),
+uniformly bounded. As \(\mu_S(H_0)\) is a cone, the Cartan vectors of these graph conjugates
+stay at bounded distance from \(\mu_S(H_0)\times\{0\}\), a subset of the Cartan image of
+\(H'\). This contradicts properness of the graph action.
+
+Write \(d(T)=\dim P_T\) for a Cartan-stable group. The cohomological bound in \lemref{top}
+for proper actions and equality for the compact graph quotient yield
+\begin{equation}
+ d(S)-d(H_0)+\dim A'-\dim \operatorname{pr}_{A'} H'
+               =\cdim\,\Pi\ \le\ d(S)-d(H_0).\label{eq:untwist}
+\end{equation}
+Here the noncompact tangent of \(H'\) projects onto the indicated vector subspace with
+kernel \(P_{H_0}\). Thus \(H'\) projects onto \(A'\). In particular \(S\) acts transitively
+on \((S\times A')/H'\) with stabilizer \(H_0\). The orbit map identifies \(S/H_0\)
+diffeomorphically with the new space for the action of \(S\). The projected group \(\Pi\)
+acts cocompactly on \(S/H_0\) by the nonzero \(H^{\cdim\,\Pi}(\Pi;\RR)\) from the graph
+quotient and the same spectral-sequence corner.
+
+From now on there is just one discrete Zariski-dense subgroup \(\Pi<S\), with a family of
+proper compact forms of \(S/H_0\). A common witness in \(S\) suffices. Embed it with zero
+central coordinate, lift through \(E\), then through the compact kernel, take identity
+components and descend the stabilizer covers. All the resulting Lie algebras are stable
+under the same involution, so the lifted subgroups are reductive also in the original
+ambient group.
+
+\subsection{Projection onto a uniform lattice}\label{sec:selection}
+
+Assume \(S\ne1\). Fix one member of the reduced family and denote its connected stabilizer
+by \(H\). Put \(d_i=d(S_i)\ge2\), \(D_I=\sum_{i\in I}d_i\), \(S_I=\prod_{i\in I}S_i\), and
+\(D=\sum_i d_i\). A one-dimensional symmetric factor would be Euclidean, impossible for a
+noncompact simple factor. The subscripts here refer to simple factors.
+
+Folding a subspace into the positive chamber can destroy convexity.
+For instance, the image of \((s,t)\mapsto(|s|,|t|,|s-t|)\) contains
+\((1,0,1)\) and \((0,1,1)\) but misses their midpoint. We shall first
+project onto the convex cone of limiting group directions. Only after
+eliminating the split center of the stabilizer will we separate that
+cone from a linear subspace.
+
+The Cartan image of \(H\) has a particularly simple description. On a maximal split subspace
+\(\mathfrak a_H\) of dimension \(k\) it is the image of
+\begin{equation}
+              x\longmapsto (|\ell_1(x)|,\ldots,|\ell_n(x)|),\label{eq:folding}
+\end{equation}
+for real linear forms \(\ell_i\) spanning the dual. Indeed the commuting noncompact
+directions in each rank-one factor span at most a line, and vanishing in all factors means
+the element is zero. The Cartan involution preserves the center and each simple ideal of
+\(\mathfrak h\). On the semisimple derived Lie algebra, interchanging distinct simple ideals
+would make the Cartan inner product from the Killing form degenerate on each, contrary to
+positivity. The noncompact simple ideals of \(\mathfrak h\) are themselves of rank one,
+since each injects into some rank-one factor. Here and below each nonzero projection of a
+simple Lie algebra is injective and respects the noncompact tangent parts.
+
+Moreover the coordinates split into disjoint blocks \(B_j\), one per such simple ideal, and
+the remaining coordinates. On \(B_j\) the forms are nonzero multiples of the one split
+coordinate of that ideal. Every other noncompact summand has zero projection there. Indeed
+if another noncompact ideal or the split center had nonzero projection there, a nonzero
+projected split vector of that summand would commute with the first ideal. It lies in the
+same line as a nonzero projected split vector of the first ideal, since commuting noncompact
+vectors span at most one dimension. This would put a nonzero vector in the center of the
+first projected simple algebra. A noncompact simple projection has nonzero split image by
+Cartan stability.
+
+The remaining forms use only the split center of \(H\), of dimension \(b\). If the simple
+ideals have noncompact dimensions \(h_j\), then
+\begin{equation}
+     k=\#\{B_j\}+b,\qquad d(H)=\sum_j h_j+b,\qquad
+                           d_i\ge h_j\quad(i\in B_j).\label{eq:blocks}
+\end{equation}
+
+Use the closed cone \(\mathcal C\) of limits of \(t_j\mu_S(\gamma_j)\) for
+\(\gamma_j\in\Pi,\ t_j>0,\ t_j\to0\). It is nonzero, since a discrete Zariski-dense group in
+\(S\ne1\) is unbounded and one can normalize a divergent sequence. It is closed under
+nonnegative scaling, with zero obtained from the identity, and is convex.
+
+For convexity, \eqref{eq:multiplication} allows concatenation of any two given Cartan
+vectors with bounded error, or any number of them with error at most \(C\) times the number
+of joins. Given convergences \(t_j u_j\to u,\ s_j v_j\to v\), take a scale
+\(\delta_j=o(\min(t_j,s_j))\), concatenate \(\lfloor t_j/\delta_j\rfloor\) copies of the
+first element and \(\lfloor s_j/\delta_j\rfloor\) of the second with the finite adjustments,
+and multiply by \(\delta_j\). The errors are bounded by
+\(C(t_j+s_j)+\delta_j(\|u_j\|+\|v_j\|)\to0\), giving \(u+v\).
+
+Closedness follows by diagonal selection. The image \eqref{eq:folding} is a closed cone,
+since the linear map before taking absolute values is injective and hence proper. Applying
+the sharpness estimate of \sect{transfer} to the proper compact form \(\Pi\) on \(S/H\),
+multiplying by \(t_j\) and passing to the limit gives
+\begin{equation}
+                      \mathcal C\cap\mu_S(H)=\{0\}.\label{eq:disjoint}
+\end{equation}
+
+\begin{lemma}[Choice of coordinates]\label{lem:basis}
+Assume that \(\ell_1,\ldots,\ell_n\) span \(\mathfrak a_H^*\), and let
+\(\mathcal C\) be a closed convex cone in the nonnegative orthant
+meeting the image of \eqref{eq:folding} only at zero.
+There is a set \(J_0\) of \(k\) indices whose forms in \eqref{eq:folding} are a basis and
+such that no nonzero vector of \(\mathcal C\) is supported on \(J_0\).
+\end{lemma}
+
+\begin{proof}
+If \(k=0\), choose
+the empty set. Otherwise take the unit sphere of \(\mathfrak a_H\), set
+\(a(x)=(|\ell_i(x)|)_i\), and let \(w(x)\) be \(a(x)\) minus its nearest point in the closed
+convex cone \(\mathcal C\). For the foot \(y=a-w\), the nearest-point inequality is
+\(w\cdot(z-y)\le0\) for \(z\in\mathcal C\). Taking \(0\) and \(2y\) gives \(w\cdot y=0\).
+Thus by \eqref{eq:disjoint}, \(w\ne0\), \(w\cdot a=\|w\|^2>0\), and \(w\cdot\mathcal
+C\le0\). With a fixed Euclidean identification of forms with vectors, define
+\[
+                R(x)=\sum_i \max(w_i(x),0)\,\ell_i(x)\ell_i^\sharp .
+\]
+This is continuous and \(\langle R(x),x\rangle>0\), since some \(i\) has both \(w_i>0\) and
+\(\ell_i(x)\ne0\). The straight-line homotopy from \(x\) to \(R(x)\) never vanishes. After
+normalization the map has degree one, hence is onto, and for \(k=1\) on the zero-sphere the
+sign condition gives the identity. Pick a value outside the finite union of the spans of all
+nonspanning subfamilies of the \(\ell_i^\sharp\). At a preimage the positive coordinates of
+\(w\) index a spanning family. Choose a basis from them. A nonzero nonnegative vector
+supported on these indices would have positive pairing with \(w\) and hence cannot lie in \(\mathcal C\).
+\end{proof}
+
+For \(I_0=J_0^c\), \lemref{basis} implies that the projection of \(\Pi\) to \(S_{I_0}\) is discrete and faithful.
+Indeed a divergent sequence with bounded projection would give a forbidden nonzero limit by
+normalizing its Cartan vectors. The kernel is finite, hence trivial. More generally the same
+argument works for any deletion set with this support exclusion. The torsion-free image acts
+freely and properly on its contractible product of symmetric spaces. Thus
+\[
+                  D-d(H)=\cdim\,\Pi\le D-D_{J_0}.
+\]
+But \eqref{eq:blocks} and independence give one index per simple block and \(b\) more
+indices on the central coordinates, so \(D_{J_0}\ge\sum_j h_j+2b=d(H)+b\). We conclude
+\begin{equation}
+              b=0,\qquad D_{J_0}=d(H),\qquad
+              d_i=h_j\quad(i\in J_0\cap B_j).\label{eq:deletion}
+\end{equation}
+An equal-dimensional noncompact projection here fills the corresponding simple algebra,
+since the full noncompact part generates it.
+
+The group \(\Pi\) has nonzero ordinary cohomology in degree \(D-d(H)\) by \lemref{top}.
+Since \(D_{I_0}=D-d(H)\), the quotient of the contractible symmetric space of \(S_{I_0}\) by
+the projected group has nonzero ordinary top cohomology, so is compact. The compact fiber of
+the group-to-symmetric-space projection then gives a uniform lattice. In particular \(I_0\)
+cannot be empty, since \(\Pi\) is infinite. With just one stabilizer, the retained product
+\(S_{I_0}\) already gives a standard action. Its Cartan cone misses \eqref{eq:folding} away
+from zero because the deleted forms span the dual. Thus it acts properly by
+\lemref{proper}, and its projected lattice, abstractly \(\Pi\), acts cocompactly by
+\lemref{top}.
+
+For a family we need estimates that remain strict when some of the
+retained factors are replaced by diagonal subgroups. This is the reason
+for choosing the projection a second time.
+
+\paragraph{A choice with signs.}
+Now \(b=0\), so \eqref{eq:folding} is the nonnegative span of vectors with disjoint positive
+supports \(B_j\). Its linear span \(V_H\) meets the nonnegative orthant precisely in
+\eqref{eq:folding}. Strict separation of the compact convex slice \(\mathcal C\cap\{\sum
+x_i=1\}\) from \(V_H\) gives \(w\perp V_H\) strictly positive on \(\mathcal
+C\setminus\{0\}\). For example project the slice orthogonally to \(V_H^\perp\) and use its
+nearest point to zero. Let
+\[
+             I=\{i:w_i>0\},\qquad J=I^c .
+\]
+The same support exclusion holds for \(J\), and it contains at least one index of each block
+since \(w\perp V_H\). Indeed each block vector is strictly positive on its support, and
+\(w\le0\) on \(J\) excludes a nonzero limit supported there. The bound \(D_J\le d(H)\) and
+\eqref{eq:blocks} therefore force \emph{exactly} one from each block and none outside the
+blocks. We again have \(D_J=d(H)\), so the same top-degree argument gives a faithful
+projection with uniform lattice image in \(S_I\). For some \(\epsilon>0\),
+\begin{equation}
+                   w\cdot\mu_S(g)\ge\epsilon\|\mu_S(g)\|
+           \qquad(g\in\Pi\text{ outside a finite set}),\label{eq:margin}
+\end{equation}
+by compactness of the normalized limiting directions. Make such choices
+\(I_\alpha,J_\alpha,w^\alpha\) for each member of the family. The \(I_\alpha\) may differ.
+
+\subsection{Reconciling the lattice projections}\label{sec:reconcile}
+
+Put \(U=\bigcup_\alpha I_\alpha\), and choose one reference \(I_*\). In what follows an
+index of \(U\) is a factor occurring in at least one of the chosen uniform lattice
+projections. There are two possibilities.
+
+\begin{itemize}
+\item An index is used by every projection and carries a factor of an irreducible uniform
+lattice other than a hyperbolic surface lattice.
+\item A set of indices carries different uniform representations of the same surface group
+into copies of \(\mathrm{PSL}_2(\RR)\). Each projection uses one index of this set.
+\end{itemize}
+
+We prove this description, allowing the second type to be a singleton. We use the
+uniform-lattice form of Mostow strong rigidity \cite{Rigid} for irreducible cocompact
+lattices in connected adjoint semisimple groups without compact factors, excluding the
+hyperbolic plane. The exclusion is for an entire irreducible quotient that is a surface. An
+irreducible uniform lattice in a product of two or more hyperbolic-plane groups is rigid.
+
+First split the reference lattice virtually into a direct product \(\prod_s\Delta_s\) of
+irreducible uniform lattices on disjoint subproducts \(S_{T_s}\), with \(T_s\) partitioning
+\(I_*\). Here irreducible means that the projection to every proper nonempty subproduct is
+dense. We recall the splitting argument.
+
+If projection onto a proper nonempty subproduct is discrete, it is uniform there, and its
+kernel is a uniform lattice in the complementary product by the compact fiber over the
+identity coset. Indeed projection on the quotient is a surjection onto the discrete-image
+quotient, and local discreteness in the first group identifies its identity fiber
+homeomorphically with the kernel quotient in the second. The projection of the original
+lattice to the complementary product normalizes that kernel, by normality in the lattice.
+
+The normalizer of a uniform lattice in an adjoint semisimple group without compact factors
+is discrete. Its identity component centralizes the lattice by discreteness, and Borel
+density \cite{BD} gives trivial centralizer. The normalizer is closed and contains the
+lattice with finite index by compactness of the lattice quotient. Intersect the lattice with
+the product of the first factor group and this kernel in the complementary group. This has
+finite index and contains the kernel, hence splits off the kernel as a direct factor. In
+more detail, each pair in that intersection can be multiplied by an inverse kernel element
+to leave only its first coordinate, so this really is a direct product. Iterate.
+
+If a proper projection is nondiscrete but not dense, the Lie algebra of its closure is a
+nonzero proper ideal by Zariski density, hence a sum of simple factors. The closure contains
+the corresponding connected subproduct, so projection to the complementary factors of this
+proper projection is closed and discrete, again giving a splitting. The discrete quotient
+here is the quotient of the closed Lie subgroup by its full identity component, embedded as
+a closed subgroup of the complementary product because that component is the entire
+discarded subproduct. Thus the terminal blocks are irreducible.
+
+Restrict all representations to this same finite-index subgroup, still denoted by \(\Pi\),
+identified with the reference product by faithfulness. All chosen lattice projections stay
+uniform, Zariski density persists in the connected algebraic product, and \eqref{eq:margin}
+persists on the subgroup. The compact forms persist by finite index.
+
+For any \(i\in U\), the projections of the \(\Delta_s\) commute with each other and are
+normal in the projected group. Their Zariski closures are normal algebraic subgroups of the
+adjoint simple group \(S_i\). Any such normal closure of dimension zero is central by
+connectedness and hence trivial in an adjoint group. Exactly one is full and all others are
+trivial. Indeed their product is Zariski dense, and the centralizer of a dense one is
+trivial. Assign \(i\) to that unique \(s\).
+
+For another choice \(I_\alpha\), let \(T'_s\) be the indices there assigned to \(s\). Then
+\(\Delta_s\) projects isomorphically onto a uniform lattice in \(S_{T'_s}\) since the whole
+projection is a faithful product lattice on disjoint supports. No \(T'_s\) is empty.
+Discreteness on each support follows from discreteness in the product, since that factor
+acts trivially off its support in this projection. Cocompactness follows by projection of a
+compact covering set.
+
+This new lattice is irreducible. Otherwise some finite-index subgroup of \(\Delta_s\) would
+split as a direct product of two infinite groups by the preceding argument. In its old
+representation these two commuting normal subgroups must have disjoint supports by the same
+simple-factor argument. Both supports are nonempty. The projection of this finite-index
+product on either support is discrete, since it is the corresponding direct factor acting
+trivially elsewhere. The full old group therefore has discrete projection to a proper
+nonempty support, contradicting irreducibility.
+
+If the old block is a hyperbolic surface lattice, equality of cohomological dimensions
+forces the new block to have total symmetric-space dimension two. Thus it too is a single
+hyperbolic-plane group. Here a two-dimensional noncompact simple symmetric space is a
+rescaled real hyperbolic plane, whose connected effective transitive semisimple isometry
+group is \(\mathrm{PSL}_2(\RR)\). Conversely a nonsurface block has larger cohomological
+dimension, since each of its torsion-free uniform lattice quotients is a closed orientable
+aspherical manifold of the corresponding total symmetric-space dimension.
+
+In all nonsurface cases both lattices are uniform and irreducible in connected center-free
+semisimple groups without compact factors. Irreducibility and the dimension bound exclude
+any surface direct factor of the locally symmetric quotients, including after passage to
+finite covers. Mostow rigidity \cite{Rigid} therefore extends the isomorphism to an
+isomorphism of adjoint groups, permuting simple factors by isomorphisms.
+
+A new coordinate different from the original one paired with it would impose on \(\Pi\) a
+graph relation between two different coordinates of \(S\). This relation is algebraic, since
+on adjoint matrices a Lie isomorphism acts by conjugation by its differential. The relation
+holds on the entire finite-index product because the other \(\Delta_s\) act trivially in
+both coordinates. Its graph is a proper algebraic subgroup of the two-factor product. This
+contradicts Zariski density. Hence each such block uses exactly its original indices,
+proving the description.
+
+Partition \(U\) into classes \(Q\) as follows. Keep each nonsurface coordinate separately.
+Group together all coordinates assigned to the same surface block. Each \(I_\alpha\) meets
+each class exactly once. Define \(B<S\) by putting the full factor on each nonsurface
+coordinate, a single diagonal copy of \(\mathrm{PSL}_2(\RR)\) across each surface class, and
+the identity outside \(U\). Use isometrically identified hyperbolic-plane groups with the
+same choice of origin. This is a single closed connected Cartan-stable reductive subgroup
+and \(d(B)=D_{I_\alpha}=\cdim\,\Pi\).
+
+\paragraph{The necessary strict inequalities.}
+Fix a member of the family and write \(w=w^\alpha,\ I=I_\alpha\). We claim
+\begin{equation}
+                        \sum_{i\in Q} w_i>0
+                            \quad\text{for every class }Q.\label{eq:classes}
+\end{equation}
+For a singleton this is immediate. In a nonsingleton surface class let \(i\) be its unique
+member in \(I\). All other coefficients of the class are nonpositive. The associated
+\(\Delta_s\) has trivial projections on \(I\setminus\{i\}\). For each \(j\in Q\), the number
+of \(\gamma\in\Delta_s\) with \(\mu_j(\gamma)\le T\) is bounded above and below by positive
+constants times \(e^T\) for large \(T\). Choose a bounded measurable fundamental domain
+about the origin of radius \(R\) for each action. The union of its translates indexed by the
+count contains the disk of radius \(T-R\) and lies in the disk of radius \(T+R\), up to null
+sets. Divide their areas, computed from \(2\pi(\cosh t-1)\), by the covolume. The counts are
+counts in the same abstract \(\Delta_s\) because these surface projections are faithful.
+
+Fix \(0<\eta<1\). Among elements with \(\mu_i\le T\) there are elements with \emph{all}
+\(\mu_j\ge(1-\eta)T\), \(j\in Q\), for all sufficiently large \(T\). The union of the
+exceptions has size \(O(e^{(1-\eta)T})\). On such elements \eqref{eq:margin} gives
+\[
+    \epsilon(1-\eta)T
+        \le w\cdot\mu_S(\gamma)
+        \le w_i T+(1-\eta)T\sum_{j\in Q\setminus\{i\}} w_j .
+\]
+All omitted terms are nonpositive or zero, including those outside \(U\). Divide by \(T\)
+and then let \(\eta\downarrow0\) to obtain \(\sum_{j\in Q}w_j\ge\epsilon>0\). No equivalence
+of the marked length functions of two surface representations was assumed.
+
+Every nonzero Cartan vector of \(B\) is a nonnegative combination of the indicators of the
+classes, with at least one positive coefficient. By \eqref{eq:classes} it has strictly
+positive pairing with each \(w^\alpha\). The corresponding stabilizer cone is annihilated by
+\(w^\alpha\), proving properness simultaneously. In detail, the two closed cones meet only
+at zero, hence the distance from an element of the first to the second is bounded below by a
+positive multiple of its norm. The criterion in \lemref{proper} applies
+to closed subgroups as well, with compact sublevels in place of finite ones.
+
+Finally \(B\) is isomorphic by projection to \(S_{I_*}\). Pull the reference uniform lattice
+back to \(B\). This gives a discrete subgroup isomorphic to \(\Pi\) after the shared
+finite-index passage. Its action is proper on every member of the family by inclusion in \(B\), and
+the top-degree argument of \lemref{top} gives cocompactness on each. It follows that \(B\)
+acts cocompactly on each. The construction thus replaces the possibly inequivalent surface
+actions by one isometric diagonal on each surface class. Lift as in \sect{quotient} to
+obtain the common witness.
+
+If the ambient noncompact simple factors have real rank one, every noncompact simple ideal
+of the projected Levi injects into some such factor. Indeed it has zero map into a compact
+or abelian ideal and a nonzero projection into a simple factor is injective. In
+Cartan-stable position its split rank is consequently at most one. This proves the ambient case.\qed
+
+\section{Two reductions in higher rank}\label{sec:mixed}
+
+\subsection{A mixed-rank extension and a distance test}
+
+The same construction allows higher-rank simple factors under the following restriction.
+Carry out \sect{quotient} down to \(S\times A'\), before the finite multiplication estimate,
+without a rank hypothesis. This part uses \thm{levi}, \propref{cover} and quotient maps.
+Suppose that for every member the Lie algebra of \(H_0\) \emph{contains} each
+higher-rank simple ideal of \(S\) or has compact projection to it. The choice may vary
+with both the factor and the member. Under this hypothesis a single
+standard witness exists. We give the converse below, allowing the choice of discrete group to change.
+
+Keep the distance coordinates on the rank-one factors. On every higher-rank factor take just the scalar
+\[
+                     q_i(g)=\log\|\Ad(g_i)\|
+\]
+with the Cartan inner product. Denote this combined list of scalars by \(q(g)\). On a
+higher-rank chamber \(q_i\) is the maximum restricted root value, equivalently the maximum
+absolute root value, so it is invariant under inversion and bounded above and below by
+positive constants times Cartan length. The lower bound follows by compactness on the
+intersection of the chamber with the unit sphere since the roots span. Its defining operator
+norm gives \eqref{eq:multiplication} for the list \(q\) by exactly the same irreducibility
+argument. The scalar map on the Cartan chamber is Lipschitz and positively homogeneous.
+
+In a higher-rank factor contained in \(H_0\), one can choose the entire Cartan vector
+freely, independently of all other factors, by multiplying by the contained factor. In one
+with compact projection the Cartan vector is zero. Indeed every projected noncompact tangent
+exponentiates to a one-parameter subgroup in that compact projection, so the tangent is zero
+by the proper Cartan decomposition. The connected subgroup projects into the maximal
+compact. Thus
+\[
+        \dist(\mu_S(g),\mu_S(H_0))
+                    \asymp \dist(q(g),q(H_0))
+\]
+with uniform positive comparison constants. In a free factor both distances cost zero, in a
+compact projection they compare by the length bound, and all rank-one coordinates are
+unchanged. Taking the infimum on the remaining rank-one coordinates therefore gives the
+displayed estimate in both directions, including at distance zero. In particular compactness
+of the distance sublevels on a closed subgroup, and likewise a linear sharpness bound with
+additive constant, is equivalent for these two tests since \(\|q(g)\|\asymp\|\mu_S(g)\|\).
+The cancellation argument and \eqref{eq:untwist} follow, since \(q(g^{-1})=q(g)\) and the
+graph character of a conjugate is unchanged.
+
+For \eqref{eq:folding} use an auxiliary variable for each contained higher-rank factor, with
+a single row taking its absolute value. This exactly encodes its scalar image
+\([0,\infty)\). Count it as a singleton block contributing \(h_j=d_i\) to \(d(H_0)\). Here
+\(k\) counts the auxiliary variables plus the remaining split dimensions, and need not equal
+the actual split rank. Higher-rank factors with compact projection have zero rows. The
+remaining noncompact ideals and split center live on the rank-one factors as in
+\eqref{eq:blocks}. Each contained ideal splits off as a summand by subtracting the component
+in that ideal from every other element of the stabilizer algebra. Thus the asserted
+singleton rows are independent of the remaining rows. The limit cone of \(q(\Pi)\) is convex
+by the concatenation proof using \eqref{eq:multiplication}. The distance comparison gives
+\eqref{eq:disjoint} for the scalar list, and the selection, dimension and separation
+arguments apply to these rows.
+
+A contained higher-rank index is always deleted, since its singleton block forces weight
+zero. A compact-projection higher-rank index is always retained because every deletion is
+accounted for by a block. In \sect{reconcile} the only repeated choices of different indices
+for the same lattice block still come from hyperbolic surfaces by strong rigidity.
+Consequently a higher-rank index used even once is used by every chosen projection, and any
+unused one is deleted throughout. Every retained nonsurface singleton contributes its full
+nonnegative scalar ray, and every surface diagonal has equal distance coordinates. Thus
+\eqref{eq:classes} again proves simultaneous properness and gives the same lifting argument.
+No scalar replacement is justified here on a higher-rank factor with a proper, noncompact
+projection of the stabilizer in place of a contained factor.
+
+\paragraph{Equivalence for existence.}
+For the given family, existence of a common witness is equivalent to existence of
+\emph{some} common discrete compact-form group whose reduction has the stated restriction
+on higher-rank factors. We have just constructed the witness from such a group.
+To verify the other direction we may choose the lattice. This quantifier matters, as
+different lattices and deformations can have different algebraic closures.
+
+Put a common witness \(B\) in Cartan-stable position. Let \(B_s\) be the product of its
+connected noncompact simple normal factors, and \(A_B\) its connected split central
+subgroup. The product \(B_s A_B\) is closed and cocompact in \(B\) by the almost direct
+product decomposition. Choose a torsion-free uniform lattice \(\Delta<B_s\) and a full
+lattice \(N_B<A_B\). Their commuting product is a uniform lattice in \(B\), since the
+remaining factors are compact. The trivial factors are allowed.
+
+The real identity component of the algebraic closure of \(\Delta N_B\) is \(B_s\widehat
+A_B\), where \(\widehat A_B\) is the real identity component of the algebraic closure of
+\(A_B\). Indeed \cite{BD} and algebraicity of linear semisimple Lie algebras give precisely
+\(B_s\) on the derived side. On the central side the matrices are simultaneously
+diagonalizable with positive eigenvalues. For an algebraic ambient group this follows by
+placing \(A_B\) in a maximal positive split torus, and for the self-adjoint case it follows
+from \sect{realizations}. A character trivial on the lattice is trivial on its real
+logarithmic span, so the lattice and \(A_B\) have the same torus closure. The two algebraic
+closures commute and their product is algebraic and reductive. Thus this is already a Levi,
+with no unipotent radical.
+
+In \sect{quotient} the image of \(B_s A_B\) after adjoining \(J\) to the Levi and dividing
+out the compact kernel is \(S\times E\). Indeed \(B_s\) gives exactly \(S\), and the lattice
+\(N_B\) spans the image of \(A_B\) in \(A\). Any element of \(\Delta\) killed on passage to
+\(S\) is trivial by torsion-freeness and finiteness of the center. Finite-index passages do
+not change this span. The action of \(B_s A_B\) on each original space is proper by
+restriction to a closed subgroup of \(B\). It stays proper on the connected stabilizer
+covers. The compact-kernel argument therefore gives properness of \(S\times E\) on the
+effective spaces. For each connected stabilizer \(H\) at this stage, \(H_0\) is the image in
+\(S\) of \((S\times E)\cap H\), a compact group by properness. In particular every
+higher-rank projection is compact for this choice. This proves the equivalence.
+
+\subsection{Opposition on the full Cartan chamber}\label{sec:opposition}
+
+We give a second reduction which does not require the scalar distance comparison. In
+\sect{quotient} allow arbitrary noncompact adjoint simple factors and again work at
+\(S\times A'\). Let \(\iota\) denote opposition on the full closed chamber of \(S\). For the
+stabilizer of each member, assume only that
+\begin{equation}
+              v\in\mu_S(H_0)\quad\Longrightarrow\quad
+                       v+\iota v\in\mu_S(H_0).\label{eq:opposition}
+\end{equation}
+This holds when opposition is the identity, in particular for the local type of
+\(\SO_0(p,r)\) with \(p>r\). There all signs on the boost parameters can be changed, with a
+spare positive direction to correct determinant. It also holds when the Cartan image of
+\(H_0\) is convex, since it is a cone stable under inversion. Then \eqref{eq:untwist} and
+the reduction to the single group \(\Pi<S\) acting properly and cocompactly on every
+\(S/H_0\) still hold. This reduces the question in these cases to the Zariski-dense
+semisimple setting. It does not select a witness inside a higher-rank simple group.
+
+Here are the details. For arbitrary semisimple \(S\), the full vector estimate
+\eqref{eq:multiplication} follows by the same normalized-matrix argument applied to
+irreducible representations with highest weights positive multiples of the fundamental
+restricted weights \cite[Lemma~3.2]{GGKW}. One may take the connected real points of the
+algebraically simply connected cover, lifting the entire subgroup through the finite
+covering. This covering is surjective on the real identity components since its differential
+is an isomorphism. The full inverse image of \(\Pi\) is Zariski dense by dimension under the
+finite algebraic map. No lift of \(\Pi\) as an isomorphic subgroup is needed.
+
+The linear representations on this cover can be taken algebraic, by integrating the
+complexified Lie algebra representations on the simply connected semisimple complex group.
+In each representation the log norm equals the highest weight on the Cartan projection up to
+a bounded constant, by compactness of the two rotation factors and a norm making the split
+weight spaces orthogonal. The simultaneous nonvanishing argument of
+\eqref{eq:multiplication} applies to these finitely many representations by algebraic
+irreducibility of the connected ambient variety and irreducibility of the modules. The
+fundamental restricted weights span the dual because the group is semisimple. Comparing all
+log norms therefore gives \eqref{eq:multiplication} for the full Cartan vector in a fixed
+Euclidean norm. Project the finite choices back to \(S\).
+
+For \(g\in\Pi,\ v=\mu_S(g)\), apply \eqref{eq:multiplication} to \(g,g^{-1}\). The conjugate
+\(g f g^{-1}\) has Cartan vector \(v+\iota v+O(1)\), and its lift to the graph has bounded
+central component. The norm of \(v+\iota v\) is bounded below by a positive constant times
+\(\|v\|\), by pointedness of the chamber and compactness on the unit sphere. Sharpness of
+the graph in \(S\times A'\) therefore gives, without \eqref{eq:opposition},
+\begin{equation}
+      \dist\big(v+\iota v,\mu_S(H_0)\big)
+                         \ \ge\ c\|v\|-C\qquad(g\in\Pi) .\label{eq:bound}
+\end{equation}
+Indeed the graph conjugate has character \(z(f)\) in a fixed bounded set. Its total norm is
+at least \(c_0\|v\|-O(1)\) with \(c_0>0\). Distance to the full stabilizer image is bounded
+above by distance to its subset \(\mu_S(H_0)\times\{0\}\), hence by the left side of
+\eqref{eq:bound} plus a constant. Sharpness of the graph gives \eqref{eq:bound}. When
+\(S=1\), \eqref{eq:bound} is trivial and \eqref{eq:untwist} applies directly. Under
+\eqref{eq:opposition} the left side is at most \(2\,\dist(v,\mu_S(H_0))\), by applying
+\(1+\iota\) to a closest point. Thus the untwisted projection is itself sharp. This proves
+the properness needed in \eqref{eq:untwist} simultaneously, with no loss of coordinates. In
+general \eqref{eq:bound} excludes all nonzero vectors of the projected limit cone whose sum
+with their opposite belongs to \(\mu_S(H_0)\), by rescaling \eqref{eq:bound} along the
+defining sequences and using closedness of the cone \(\mu_S(H_0)\).
+
+\section{A transitive Levi with noncompact stabilizers}\label{sec:graphs}
+
+We give an explicit example from the deformation theory of rank-one
+group manifolds. See Goldman \cite{Go} and Ghys \cite{Gh} for the
+early deformations, Kassel \cite{Ka1} for proper actions and
+\cite[Theorem~1.1]{Ka2} for stability, and Kassel and Tholozan \cite[\S\S1.7 and 8.2]{KT} for
+the history and the role of unipotent images. Deformations with a
+unipotent second projection can have nonreductive Zariski closure.
+Here we use two opposite root groups to obtain the full reductive
+closure. Its action is nonproper and the dimension of the intersection
+in the first sum of \eqref{eq:test} can grow arbitrarily large.
+
+Let \(S_0=\mathrm{PSL}_2(\RR)\). Identify \((S_0\times S_0)/\operatorname{Diag}(S_0)\) with
+\(S_0\) by \((a,b)\mapsto ab^{-1}\), so the action is \(x\mapsto axb^{-1}\). Take a
+torsion-free uniform lattice \(j:\Delta\hookrightarrow S_0\) from a closed hyperbolic
+surface of genus two. In the presentation \([a_1,b_1][a_2,b_2]=1\), define the second
+representation by sending \(b_1,b_2\) to the identity and mapping \(a_1,a_2\) respectively
+to the projective classes of
+\[
+                       \begin{pmatrix}1&t\\0&1\end{pmatrix},
+                 \qquad\begin{pmatrix}1&0\\t&1\end{pmatrix}.
+\]
+The surface relation holds, so this defines a representation \(\rho_t\). The graph
+representation \((j,\rho_t)\) is faithful and its image is discrete and torsion free by the
+first projection. At \(t=0\) its action by left multiplication on \(S_0\) is proper and
+cocompact.
+
+Use the hyperbolic-plane Cartan distance \(\mu\) and the indicated generators and their
+inverses. There are \(c>0,\ C\ge0\) with \(\mu(j(\gamma))\ge c|\gamma|-C\) by the uniform
+lattice orbit estimate. Indeed subdivide the displacement segment into unit steps and
+approximate the subdivision points by orbit points within a common covering radius. The
+differences then lie in a fixed finite displacement sublevel, hence have bounded word
+length. Meanwhile \(\mu(\rho_t(\gamma))\le\epsilon_t|\gamma|\) where \(\epsilon_t\) is the
+largest displacement of the given generators and tends to zero. The distance of the graph
+Cartan vector from the diagonal ray is
+\[
+  \frac{|\mu(j(\gamma))-\mu(\rho_t(\gamma))|}{\sqrt2}
+       \ \ge\ \frac{(c-\epsilon_t)|\gamma|-C}{\sqrt2}.
+\]
+Thus \lemref{proper} gives properness for sufficiently small \(t\), and \lemref{top}
+applied to the group at \(t=0\) gives cocompactness for the same abstract group.
+
+For every \(t\ne0\) the second image is Zariski dense. Integer powers give infinitely many
+points on each of the two algebraic root lines. The two root algebras generate
+\(\mathfrak{sl}_2\). Also \(\ker\rho_t\) contains the infinite cyclic subgroup generated by
+\(b_1\), which has infinite order already in the abelianization. The whole subgroup
+\(j(\ker\rho_t)\) is therefore infinite and is normal in the Zariski-dense surface lattice
+\cite{BD}. Its algebraic closure has positive dimension and is normalized by the entire
+first factor, so is that factor by adjoint simplicity. The graph closure contains this
+factor times the identity, and projection onto the second factor is Zariski dense. This
+proves full product density.
+
+Choose a nonzero sufficiently small \(t\). The Levi is thus the whole group and its
+stabilizer is a noncompact diagonal copy of \(S_0\). In the first sum of \eqref{eq:test} the
+intersection has dimension two. For the direct product of \(m\) such actions this
+intersection has dimension \(2m\). The product of the first factors alone acts simply
+transitively and gives the standard witness in each case. These examples disprove the
+implication about the closure, while satisfying the compact-to-standard conclusion.
+
+\pdfbookmark[1]{Scope of the computations}{checks}
+\section*{Scope of the computations}
+The companion \texttt{verify.py} checks polynomial identities over
+\(\mathbb Q\), exact rational examples and finite enumerations.
+For the incidence calculations it tests the graph equations, reciprocal
+boosts, 18 nonaxial slice determinants, positive-line pairings and
+the product Jacobian. It expands skew determinants in sizes \(3,5,7\)
+and tests invertible examples in sizes \(2,4,6,8\). It checks the
+divisibility comparison in the introduction through \(q=159\).
+
+For the projection and transitivity arguments the checks cover rank
+arithmetic, a rational retraction, affine and Heisenberg commutators,
+Cartan descent identities, compact-dual brackets, symplectic signs and
+scalar commutants in the indicated sizes. For the product argument the
+program tests the dimension inequalities, 840 samples for five rays,
+all partitions of at most five active coordinates with bounded weights,
+and examples of the mixed-rank and opposition formulas. It also checks
+the root matrices in \sect{graphs}. These tests do not establish the
+uniform incidence estimates, the cohomological and topological
+arguments, the degree argument, rigidity or the existence of a witness.
+
+\pdfbookmark[1]{Author contributions and use of AI}{contributions}
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{GGKW}
+\small
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+\bibitem[Aus]{Aus}
+L.~Auslander,
+\href{https://doi.org/10.2307/2373206}{On radicals of discrete subgroups of Lie groups},
+\emph{Amer. J. Math.} \textbf{85} (1963), no.~2, 145--150.
+
+\bibitem[Bad]{Bad}
+G.~B\u{a}di\c{t}oiu,
+\href{https://doi.org/10.1007/s00031-020-09556-6}{Classification of homogeneous Einstein metrics on pseudo-hyperbolic spaces},
+\emph{Transform. Groups} \textbf{25} (2020), no.~2, 335--361.
+
+\bibitem[Ben1]{BenProp}
+Y.~Benoist,
+\href{https://doi.org/10.2307/2118594}{Actions propres sur les espaces homog\`enes r\'eductifs},
+\emph{Ann. of Math.} (2) \textbf{144} (1996), no.~2, 315--347.
+
+\bibitem[Ben2]{BenCone}
+Y.~Benoist,
+\href{https://doi.org/10.1007/PL00001613}{Propri\'et\'es asymptotiques des groupes lin\'eaires},
+\emph{Geom. Funct. Anal.} \textbf{7} (1997), no.~1, 1--47.
+
+\bibitem[BPS]{BPS}
+J.~Bochi, R.~Potrie and A.~Sambarino,
+\href{https://doi.org/10.4171/JEMS/905}{Anosov representations and dominated splittings},
+\emph{J. Eur. Math. Soc.} \textbf{21} (2019), no.~11, 3343--3414.
+Author text at \arxiv{1605.01742}.
+
+\bibitem[BT1]{BT}
+M.~Boche\'nski and A.~Tralle,
+\href{https://doi.org/10.1007/s00031-024-09900-0}{Standard compact Clifford--Klein forms and Lie algebra decompositions},
+\emph{Transform. Groups} \textbf{30} (2025), no.~4, 1535--1552.
+\href{https://arxiv.org/html/2212.09119\#Thmquestion1}{Question~1}.
+
+\bibitem[BT2]{BT2}
+M.~Boche\'nski and A.~Tralle,
+A solution of the problem of standard compact Clifford--Klein forms,
+\arxiv{2403.10539v3} (2025).
+
+\bibitem[Bor1]{Borel}
+A.~Borel,
+\href{https://doi.org/10.1090/S0002-9904-1949-09251-0}{Some remarks about Lie groups transitive on spheres and tori},
+\emph{Bull. Amer. Math. Soc.} \textbf{55} (1949), no.~6, 580--587.
+
+\bibitem[Bor2]{BD}
+A.~Borel,
+\href{https://doi.org/10.2307/1970150}{Density properties for certain subgroups of semi-simple groups without compact components},
+\emph{Ann. of Math.} (2) \textbf{72} (1960), no.~1, 179--188.
+
+\bibitem[Bor3]{Lat}
+A.~Borel,
+\href{https://doi.org/10.1016/0040-9383(63)90026-0}{Compact Clifford--Klein forms of symmetric spaces},
+\emph{Topology} \textbf{2} (1963), nos.~1--2, 111--122.
+
+\bibitem[Gh]{Gh}
+\'E.~Ghys,
+\href{https://doi.org/10.1515/crll.1995.468.113}{D\'eformations des structures complexes sur les espaces homog\`enes de \(\mathrm{SL}_2(\mathbb C)\)},
+\emph{J. Reine Angew. Math.} \textbf{468} (1995), 113--138.
+
+\bibitem[Go]{Go}
+W.~M.~Goldman,
+\href{https://doi.org/10.4310/jdg/1214439567}{Nonstandard Lorentz space forms},
+\emph{J. Differential Geom.} \textbf{21} (1985), no.~2, 301--308.
+
+\bibitem[GGKW]{GGKW}
+F.~Gu\'eritaud, O.~Guichard, F.~Kassel and A.~Wienhard,
+\href{https://doi.org/10.2140/gt.2017.21.485}{Anosov representations and proper actions},
+\emph{Geom. Topol.} \textbf{21} (2017), no.~1, 485--584.
+
+\bibitem[Ka1]{Ka1}
+F.~Kassel,
+\href{https://doi.org/10.5802/jolt.537}{Proper actions on corank-one reductive homogeneous spaces},
+\emph{J. Lie Theory} \textbf{18} (2008), no.~4, 961--978.
+
+\bibitem[Ka2]{Ka2}
+F.~Kassel,
+\href{https://doi.org/10.1007/s00208-011-0672-1}{Deformation of proper actions on reductive homogeneous spaces},
+\emph{Math. Ann.} \textbf{353} (2012), no.~2, 599--632.
+Author text at \arxiv{0911.4247}.
+
+\bibitem[KMT]{KMT}
+F.~Kassel, Y.~Morita and N.~Tholozan,
+Compact quotients of homogeneous spaces and homotopy theory of sphere bundles,
+\arxiv{2601.05857v2} (2026).
+
+\bibitem[KT]{KT}
+F.~Kassel and N.~Tholozan,
+Sharpness of proper and cocompact actions on reductive homogeneous spaces,
+\arxiv{2410.08179v3}, revised 8 July 2026.
+
+\bibitem[Kob]{Kob}
+T.~Kobayashi,
+\href{https://doi.org/10.5802/jolt.102}{Criterion for proper actions on homogeneous spaces of reductive groups},
+\emph{J. Lie Theory} \textbf{6} (1996), no.~2, 147--164.
+
+\bibitem[KY]{KY}
+T.~Kobayashi and T.~Yoshino,
+\href{https://doi.org/10.4310/PAMQ.2005.v1.n3.a6}{Compact Clifford--Klein forms of symmetric spaces --- revisited},
+\emph{Pure Appl. Math. Q.} \textbf{1} (2005), no.~3, 591--663.
+
+\bibitem[Kul]{Kul}
+R.~S.~Kulkarni,
+\href{https://doi.org/10.1016/0001-8708(81)90031-1}{Proper actions and pseudo-Riemannian space forms},
+\emph{Adv. Math.} \textbf{40} (1981), no.~1, 10--51.
+
+\bibitem[Li]{Li}
+K.~Li,
+A topological obstruction for Anosov representations into \(\operatorname{PO}(p,q)\),
+preprint revised 16~\mbox{December} 2026, \arxiv{2610.20197v2}.
+
+\bibitem[LR]{LR}
+K.~Li and J.~M.~Riestenberg,
+Non-existence of compact quotients of \(\mathbf H^{4,2}\),
+\arxiv{2612.23241v1} (2026).
+
+\bibitem[MO]{MO}
+S.~Mehdi and M.~Olbrich,
+Harmonic analysis on compact standard quotients of non-Riemannian semisimple symmetric spaces,
+\arxiv{2607.25528v1}, 28 July 2026.
+\href{https://arxiv.org/html/2607.25528v1\#S2.Thmthm4}{Proposition~2.4}.
+
+\bibitem[MS]{MS}
+D.~Montgomery and H.~Samelson,
+\href{https://doi.org/10.2307/1968975}{Transformation groups of spheres},
+\emph{Ann. of Math.} (2) \textbf{44} (1943), no.~3, 454--470.
+
+\bibitem[Mos1]{Mostow}
+G.~D.~Mostow,
+\href{https://doi.org/10.2307/2007099}{Self-adjoint groups},
+\emph{Ann. of Math.} (2) \textbf{62} (1955), no.~1, 44--55.
+
+\bibitem[Mos2]{Rigid}
+G.~D.~Mostow,
+\href{https://doi.org/10.1515/9781400881833}{\emph{Strong Rigidity of Locally Symmetric Spaces}},
+Annals of Mathematics Studies, vol.~78, Princeton University Press, Princeton, NJ, 1973.
+
+\bibitem[Nov]{Nov}
+S.~P.~Novikov,
+\href{https://homepage.mi-ras.ru/~snovikov/19.pdf}{Topological invariance of rational Pontrjagin classes},
+\emph{Dokl. Akad. Nauk SSSR} \textbf{163} (1965), no.~2, 298--300.
+
+\bibitem[Oni]{Oni}
+A.~L.~Onishchik,
+\href{https://doi.org/10.1070/SM1969v009n04ABEH001292}{Decompositions of reductive Lie groups},
+\emph{Math. USSR-Sb.} \textbf{9} (1969), no.~4, 515--554.
+
+\bibitem[Rag]{R}
+M.~S.~Raghunathan,
+\href{https://doi.org/10.1007/978-3-642-86426-1}{\emph{Discrete Subgroups of Lie Groups}},
+Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~68, Springer, Berlin, 1972.
+
+\bibitem[Tho]{T}
+N.~Tholozan, Volume and non-existence of compact Clifford--Klein forms,
+\arxiv{1511.09448v2} (2016).
+
+\bibitem[Toj]{Tojo}
+K.~Tojo,
+\href{https://doi.org/10.3792/pjaa.95.11}{Classification of irreducible symmetric spaces which admit standard compact Clifford--Klein forms},
+\emph{Proc. Japan Acad. Ser. A Math. Sci.} \textbf{95} (2019), no.~2, 11--15.
+
+\bibitem[WP]{WP}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/kobayashi-compact-forms-volume-gap-stability}{A volume gap and stability for compact Clifford--Klein forms},
+preprint, 28 December 2026.
+\end{thebibliography}
+\end{document}
